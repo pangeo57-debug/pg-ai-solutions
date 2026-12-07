@@ -89,7 +89,7 @@ There are no drop shadows. The only shadow-like effect is the route's own blurre
 | `--ease-out` | `cubic-bezier(.23,1,.32,1)` | Every entrance, press and reveal |
 | `--ease-io` | `cubic-bezier(.77,0,.175,1)` | On-screen movement: stops travelling, clip-path reveals |
 
-1. **Hero sequence** (once per load, about 6s): stops ease in from random points (1s, ease-out). A greedy tour is drawn, then 2-opt improves it **one move per frame**, which makes it legible. The tour reaches the PG monogram, glows and holds for 2.6s. The stops then move (1.3s, ease-in-out) to a day's random stops, are solved again, and **rest on the route**: no loop, and a soft light keeps travelling along it. The HUD counts stops, iterations and km, with a gradient progress bar.
+1. **Hero sequence** (once per load, about 6s): stops ease in from random points (1s, ease-out). A greedy tour is drawn, then 2-opt improves it **one move per frame**, which makes it legible. The tour reaches the PG monogram, holds briefly (about 1s). The stops then move (1.3s, ease-in-out) to a day's random stops, are solved again, and **rest on the route**: no loop, and a soft light keeps travelling along it. The HUD counts stops, iterations and km, with a gradient progress bar.
 2. **Headline**: the words appear from `blur(10px)`, `translateY(12px)`, opacity 0 over 900ms ease-out, with a 70ms stagger. The lead text and buttons fade up 8px after it.
 3. **Prompt box** (on scroll into view): the request types itself at about 22ms per character, then the chips stagger in 60ms apart and the plan lines follow 180ms apart.
 4. **Cards** (`.rv`): reveal with `clip-path: inset(0 0 100% 0)` → `inset(0)`, 900ms ease-in-out, staggered 70ms by column. Counters (`data-count`) count up over 1.2s.

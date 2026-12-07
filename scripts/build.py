@@ -4,7 +4,7 @@
 import json, os, html, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://pangeo57-debug.github.io/pg-ai-solutions"
-V = "22"
+V = "23"
 GA4_ID = os.environ.get("PG_GA4_ID") or os.environ.get("GA4_MEASUREMENT_ID") or ""
 TURNSTILE_SITE_KEY = os.environ.get("PG_TURNSTILE_SITE_KEY") or ""
 TODAY = datetime.date.today().isoformat()
@@ -32,6 +32,15 @@ PROJECTS = [
    desc="Εφαρμογή προσωπικών οικονομικών: έσοδα και έξοδα με δύο πατήματα, καθαρά στατιστικά και δεδομένα που μένουν στο κινητό, ακόμα και offline.",
    stats=[], pts=["Έσοδα και έξοδα σε λίγα πατήματα","Επαναλαμβανόμενες πληρωμές και μηνιαίοι στόχοι","Καθαρά προσωπικά στατιστικά","Λειτουργεί στο κινητό, ακόμα και χωρίς internet","Ιδιωτικά δεδομένα με εύκολο αντίγραφο"],
    tags=["Προσωπικά οικονομικά","Κινητό","Ιδιωτικότητα"])),
+ dict(id="mathdecoded", img="mathdecoded", live="https://pangeo57-debug.github.io/mathdecoded/",
+  en=dict(kind="Website + app", name="MathDecoded", status="Live",
+   desc="A site for private maths tutoring (SAT and Greek national exams) with exercises, puzzles and quizzes, installable on the phone.",
+   stats=[], pts=["Exercises, puzzles and quizzes that keep progress","Installs on the phone like an app (PWA)","Identity built on the existing Instagram","Privacy policy and terms of use pages"],
+   tags=["PWA","HTML · CSS · JS","GitHub Pages"]),
+  el=dict(kind="Ιστοσελίδα + εφαρμογή", name="MathDecoded", status="Live",
+   desc="Σελίδα για ιδιαίτερα μαθήματα μαθηματικών (SAT και Πανελλήνιες) με ασκήσεις, γρίφους και quiz, που εγκαθίσταται στο κινητό.",
+   stats=[], pts=["Ασκήσεις, γρίφοι και quiz που κρατούν την πρόοδο","Εγκαθίσταται στο κινητό σαν εφαρμογή (PWA)","Ταυτότητα βασισμένη στο υπάρχον Instagram","Σελίδες πολιτικής απορρήτου και όρων χρήσης"],
+   tags=["PWA","HTML · CSS · JS","GitHub Pages"])),
 ]
 
 T = {
@@ -39,7 +48,7 @@ T = {
   lang="en", locale="en_GB", theme="Switch light / dark theme", other="el", other_label="ΕΛ",
   nav=dict(index="Home", services="Services", work="Work", studio="Studio", contact="Contact"),
   titles=dict(index="Websites, AI Agents & SEO in Patras | PG AI Solutions", services="Web Design, AI Agents, SEO & Apps | PG AI Solutions", work="Our Work: Websites & Apps | PG AI Solutions", studio="Web Studio in Patras, Greece | PG AI Solutions", privacy="Privacy Policy | PG AI Solutions", terms="Terms of Use | PG AI Solutions"),
-  descs=dict(index="Websites, AI agents, SEO and custom apps for small businesses in Patras and across Greece. Clear scope, fast sites, real results.", services="Four services from one studio in Patras: websites and e-shops, AI agents for messages and bookings, SEO, and custom web apps.", work="Apps built by PG AI Solutions: Routepal for route and appointment planning, and Cash Flow for personal finance.", studio="PG AI Solutions is a small software studio in Patras, Greece. We build websites and custom business tools.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website: content, accuracy of information, links to other sites and governing law."),
+  descs=dict(index="Websites, AI agents, SEO and custom apps for small businesses in Patras and across Greece. Clear scope, fast sites, real results.", services="Four services from one studio in Patras: websites and e-shops, AI agents for messages and bookings, SEO, and custom web apps.", work="Apps built by PG AI Solutions: Routepal for route planning, Cash Flow for personal finance and MathDecoded for maths tutoring.", studio="PG AI Solutions is a small software studio in Patras, Greece. We build websites and custom business tools.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website: content, accuracy of information, links to other sites and governing law."),
   crumb="Home", og_alt="PG AI Solutions: websites, AI agents, SEO and apps from Patras, Greece",
   faq_head=("Questions", "Common <em>questions.</em>", "Short answers to what businesses ask us first."),
   faq=[("How much does a website or an app cost?","It depends on the scope. After a first call you get a written proposal with scope, timeline and cost."),
@@ -54,7 +63,7 @@ T = {
   ask=dict(eyebrow="Tell us what you need", h="One sentence. <em>A clear plan.</em>", lead="Write it as you would say it. You get a plan within one working day.", note="Example plan", q="I need a booking app that also builds the week's schedule by itself", chips=["Booking app","Bilingual website","Local SEO","AI agent for messages","Delivery routes"], plan=[("Week 1","we learn how you work today"),("Weeks 2–4","we build the app and the automatic schedule"),("Week 5","testing with your own data, then handover")], cta="Describe your project"),
   svc_head=("What we do", "Four <em>services.</em>", "Pick the result you need. We handle the rest."),
   svcs=[("Websites & e-shops","Fast, bilingual sites that turn visitors into enquiries."),("AI agents","Agents that automate your business: messages, bookings, orders."),("SEO","Get found on Google in Patras and beyond."),("Custom apps","Tools for routes, bookings and daily operations.")],
-  work_head=("Our apps", "Built and <em>in use.</em>", "Two apps we designed, built and run."),
+  work_head=("Our apps", "Built and <em>in use.</em>", "Apps we designed, built and run."),
   all_work="View more work",
   proc_head=("How we work", "Four steps, <em>each one checked.</em>", "Each step is checked before the next."),
   steps=[("Understand","Who uses it and what the real goal is."),("Design","Data, logic and screens, planned together."),("Build","Small pieces, tested with real cases."),("Launch & improve","Live, measured and improved after handover.")],
@@ -83,7 +92,7 @@ T = {
   lang="el", locale="el_GR", theme="Εναλλαγή ανοιχτού / σκούρου θέματος", other="en", other_label="EN",
   nav=dict(index="Αρχική", services="Υπηρεσίες", work="Έργα", studio="Studio", contact="Επικοινωνία"),
   titles=dict(index="Κατασκευή Ιστοσελίδων, SEO & AI Πάτρα | PG AI Solutions", services="Ιστοσελίδες, AI Agents, SEO & Εφαρμογές | PG AI Solutions", work="Έργα: Εφαρμογές & Ιστοσελίδες | PG AI Solutions", studio="Studio Ιστοσελίδων στην Πάτρα | PG AI Solutions", privacy="Πολιτική Απορρήτου | PG AI Solutions", terms="Όροι Χρήσης | PG AI Solutions"),
-  descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Γρήγορα sites, πραγματικά αποτελέσματα.", services="Τέσσερις υπηρεσίες από ένα studio στην Πάτρα: ιστοσελίδες και e-shops, AI agents για μηνύματα και ραντεβού, SEO και custom εφαρμογές.", work="Εφαρμογές της PG AI Solutions: Routepal για προγραμματισμό διαδρομών και ραντεβού, και Cash Flow για προσωπικά οικονομικά.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Φτιάχνουμε ιστοσελίδες, AI agents, SEO και εφαρμογές για επιχειρήσεις.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο τα κρατάμε και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλους ιστότοπους και εφαρμοστέο δίκαιο."),
+  descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Γρήγορα sites, πραγματικά αποτελέσματα.", services="Τέσσερις υπηρεσίες από ένα studio στην Πάτρα: ιστοσελίδες και e-shops, AI agents για μηνύματα και ραντεβού, SEO και custom εφαρμογές.", work="Εφαρμογές της PG AI Solutions: Routepal για διαδρομές, Cash Flow για οικονομικά και MathDecoded για μαθηματικά.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Φτιάχνουμε ιστοσελίδες, AI agents, SEO και εφαρμογές για επιχειρήσεις.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο τα κρατάμε και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλους ιστότοπους και εφαρμοστέο δίκαιο."),
   crumb="Αρχική", og_alt="PG AI Solutions: ιστοσελίδες, AI agents, SEO και εφαρμογές από την Πάτρα",
   faq_head=("Ερωτήσεις", "Συχνές <em>ερωτήσεις.</em>", "Σύντομες απαντήσεις σε όσα μας ρωτούν πρώτα οι επιχειρήσεις."),
   faq=[("Πόσο κοστίζει μια ιστοσελίδα ή εφαρμογή;","Εξαρτάται από το πεδίο. Μετά την πρώτη κουβέντα παίρνετε γραπτή πρόταση με πεδίο, χρόνο και κόστος."),
@@ -98,7 +107,7 @@ T = {
   ask=dict(eyebrow="Πείτε μας τι χρειάζεστε", h="Μια πρόταση. <em>Ένα καθαρό πλάνο.</em>", lead="Γράψτε το όπως θα το λέγατε. Πλάνο μέσα σε μία εργάσιμη.", note="Ενδεικτικό πλάνο", q="Θέλω εφαρμογή για ραντεβού που βγάζει μόνη της το πρόγραμμα της εβδομάδας", chips=["Εφαρμογή κρατήσεων","Δίγλωσση ιστοσελίδα","Τοπικό SEO","AI agent για μηνύματα","Δρομολόγια"], plan=[("Εβδ. 1","μαθαίνουμε πώς δουλεύετε σήμερα"),("Εβδ. 2–4","φτιάχνουμε την εφαρμογή και το αυτόματο πρόγραμμα"),("Εβδ. 5","δοκιμή με τα δικά σας δεδομένα και παράδοση")], cta="Περιγράψτε το έργο σας"),
   svc_head=("Τι κάνουμε", "Τέσσερις <em>υπηρεσίες.</em>", "Διαλέξτε το αποτέλεσμα. Τα υπόλοιπα τα αναλαμβάνουμε."),
   svcs=[("Ιστοσελίδες & e-shops","Γρήγορα, δίγλωσσα sites που φέρνουν αιτήματα."),("AI agents","Agents που αυτοματοποιούν την εταιρεία σας: μηνύματα, ραντεβού, παραγγελίες."),("SEO","Να σας βρίσκουν στο Google, στην Πάτρα και παντού."),("Custom εφαρμογές","Εργαλεία για δρομολόγια, κρατήσεις και καθημερινή δουλειά.")],
-  work_head=("Οι εφαρμογές μας", "Φτιαγμένες και <em>σε χρήση.</em>", "Δύο εφαρμογές που σχεδιάσαμε, φτιάξαμε και τρέχουμε."),
+  work_head=("Οι εφαρμογές μας", "Φτιαγμένες και <em>σε χρήση.</em>", "Εφαρμογές που σχεδιάσαμε, φτιάξαμε και τρέχουμε."),
   all_work="Δείτε περισσότερα",
   proc_head=("Πώς δουλεύουμε", "Τέσσερα βήματα, <em>με έλεγχο σε καθένα.</em>", "Κάθε βήμα ελέγχεται πριν το επόμενο."),
   steps=[("Κατανόηση","Ποιοι θα το χρησιμοποιούν και ποιος είναι ο στόχος."),("Σχεδιασμός","Δεδομένα, λογική και οθόνες, μαζί."),("Υλοποίηση","Μικρά κομμάτια, δοκιμή με πραγματικά σενάρια."),("Παράδοση & βελτίωση","Στον αέρα, με μέτρηση και βελτιώσεις μετά.")],

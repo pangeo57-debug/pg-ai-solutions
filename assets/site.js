@@ -87,10 +87,10 @@
       go('pg',now,true);}
     function draw(now){
       var t=now-tS,i,hold=state==='hold'||state==='rest';
-      if(state==='move'||state==='solve'||(state==='hold'&&mode==='pg'))P.forEach(function(p){var dur=first?1000:1300,k=Math.min(1,Math.max(0,(now-tM-p.d)/dur)),e=first?eo(k):eio(k);p.x=p.fx+(p.tx-p.fx)*e;p.y=p.fy+(p.ty-p.fy)*e;p.a=first?Math.min(1,k*2):1;});
-      if(state==='move'){lineA=Math.max(0,lineA-.06);if(t>(first?1500:1750)){ord=greedy();km0=len();sweepI=1;improved=false;state='solve';tS=now;}}
+      if(state==='move'||state==='solve'||(state==='hold'&&mode==='pg'))P.forEach(function(p){var dur=first?700:1300,k=Math.min(1,Math.max(0,(now-tM-p.d)/dur)),e=first?eo(k):eio(k);p.x=p.fx+(p.tx-p.fx)*e;p.y=p.fy+(p.ty-p.fy)*e;p.a=first?Math.min(1,k*2):1;});
+      if(state==='move'){lineA=Math.max(0,lineA-.06);if(t>(first?800:1750)){ord=greedy();km0=len();sweepI=1;improved=false;if(mode==='pg'){while(!sweep());lineA=1;state='hold';}else state='solve';tS=now;}}
       else if(state==='solve'){lineA=Math.min(1,lineA+.05);if(t>350&&sweep()){state=mode==='pg'?'hold':'rest';tS=now;}}
-      else if(state==='hold'&&t>2600)go('route',now,false);
+      else if(state==='hold'&&t>1000)go('route',now,false);
       x.clearRect(0,0,W,H);
       var g=x.createLinearGradient(box.x,0,box.x+box.w,0);g.addColorStop(0,'#0593C6');g.addColorStop(1,'#D83995');
       var hk=hold?Math.min(1,(now-tS)/500):0;if(reduce)hk=1;
