@@ -4,7 +4,7 @@
 import json, os, html, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://pangeo57-debug.github.io/pg-ai-solutions"
-V = "20"
+V = "21"
 GA4_ID = os.environ.get("PG_GA4_ID") or os.environ.get("GA4_MEASUREMENT_ID") or ""
 TURNSTILE_SITE_KEY = os.environ.get("PG_TURNSTILE_SITE_KEY") or ""
 TODAY = datetime.date.today().isoformat()
@@ -32,94 +32,121 @@ PROJECTS = [
    desc="Εφαρμογή προσωπικών οικονομικών: έσοδα και έξοδα με δύο πατήματα, καθαρά στατιστικά και δεδομένα που μένουν στο κινητό, ακόμα και offline.",
    stats=[], pts=["Έσοδα και έξοδα σε λίγα πατήματα","Επαναλαμβανόμενες πληρωμές και μηνιαίοι στόχοι","Καθαρά προσωπικά στατιστικά","Λειτουργεί στο κινητό, ακόμα και χωρίς internet","Ιδιωτικά δεδομένα με εύκολο αντίγραφο"],
    tags=["Προσωπικά οικονομικά","Κινητό","Ιδιωτικότητα"])),
+ dict(id="cooking", img="cooking", live="https://cookingmadewithlove.netlify.app/",
+  en=dict(kind="Website", name="Cooking Made with Love", status="Live",
+   desc="A website for a home bakery that sells handmade bread and pastries at a farmers' market in Michigan.",
+   stats=[], pts=["Product catalogue: breads, sweets and pastries","Market location with a Google Maps link","Share image for social media","Deploys automatically on every change (Netlify)"],
+   tags=["HTML · CSS · JS","SEO","Netlify"]),
+  el=dict(kind="Ιστοσελίδα", name="Cooking Made with Love", status="Live",
+   desc="Ιστοσελίδα για οικιακό φούρνο που πουλάει χειροποίητο ψωμί και γλυκά σε λαϊκή αγορά στο Michigan.",
+   stats=[], pts=["Κατάλογος προϊόντων: ψωμιά, γλυκά και αρτοσκευάσματα","Τοποθεσία της αγοράς με σύνδεσμο στο Google Maps","Εικόνα προεπισκόπησης για κοινοποίηση στα social","Ανεβαίνει αυτόματα σε κάθε αλλαγή (Netlify)"],
+   tags=["HTML · CSS · JS","SEO","Netlify"])),
+ dict(id="mathdecoded", img="mathdecoded", live="https://pangeo57-debug.github.io/mathdecoded/",
+  en=dict(kind="Website + app", name="MathDecoded", status="Live",
+   desc="A site for private maths tutoring (SAT and Greek national exams) with exercises, puzzles and quizzes, installable on the phone.",
+   stats=[], pts=["Exercises, puzzles and quizzes that keep progress","Installs on the phone like an app (PWA)","Identity built on the existing Instagram","Privacy policy and terms of use pages"],
+   tags=["PWA","HTML · CSS · JS","GitHub Pages"]),
+  el=dict(kind="Ιστοσελίδα + εφαρμογή", name="MathDecoded", status="Live",
+   desc="Σελίδα για ιδιαίτερα μαθήματα μαθηματικών (SAT και Πανελλήνιες) με ασκήσεις, γρίφους και quiz, που εγκαθίσταται στο κινητό.",
+   stats=[], pts=["Ασκήσεις, γρίφοι και quiz που κρατούν την πρόοδο","Εγκαθίσταται στο κινητό σαν εφαρμογή (PWA)","Ταυτότητα βασισμένη στο υπάρχον Instagram","Σελίδες πολιτικής απορρήτου και όρων χρήσης"],
+   tags=["PWA","HTML · CSS · JS","GitHub Pages"])),
+ dict(id="surplo", img="surplo", live=None,
+  en=dict(kind="B2B marketplace", name="Surplo", status="In development · demo on request",
+   desc="A marketplace where small businesses sell surplus and unsold stock to other businesses, with payment held in escrow until the goods arrive.",
+   stats=[], pts=["Standing buy requests: the buyer says what they need, a seller fills it in one click","Offers and counter-offers, then escrow payment (card, Apple/Google Pay, PayPal, SEPA)","The seller is paid only when the buyer confirms delivery; disputes go to an admin","Business verification, reviews and an order flow with full history","Web app plus a native iOS app (Capacitor)"],
+   tags=["Next.js","Stripe Connect","Postgres","iOS"]),
+  el=dict(kind="Αγορά B2B", name="Surplo", status="Σε ανάπτυξη · demo κατόπιν αιτήματος",
+   desc="Αγορά όπου μικρές επιχειρήσεις πουλάνε πλεονάζον και αδιάθετο απόθεμα σε άλλες επιχειρήσεις, με την πληρωμή σε escrow μέχρι να φτάσει το εμπόρευμα.",
+   stats=[], pts=["Μόνιμα αιτήματα αγοράς: ο αγοραστής δηλώνει τι θέλει, ο πωλητής το καλύπτει με ένα κλικ","Προσφορές και αντιπροσφορές, μετά πληρωμή σε escrow (κάρτα, Apple/Google Pay, PayPal, SEPA)","Ο πωλητής πληρώνεται μόνο όταν ο αγοραστής επιβεβαιώσει την παραλαβή· οι διαφορές πάνε σε διαχειριστή","Επαλήθευση επιχειρήσεων, αξιολογήσεις και ροή παραγγελιών με πλήρες ιστορικό","Web εφαρμογή και native εφαρμογή iOS (Capacitor)"],
+   tags=["Next.js","Stripe Connect","Postgres","iOS"])),
 ]
 
 T = {
  "en": dict(
   lang="en", locale="en_GB", theme="Switch light / dark theme", other="el", other_label="ΕΛ",
   nav=dict(index="Home", services="Services", work="Work", studio="Studio", contact="Contact"),
-  titles=dict(index="Web Design & Apps in Patras, Greece | PG AI Solutions", services="Websites, Apps & Optimization Software | PG AI Solutions", work="Our Work: Websites, Apps & Optimization | PG AI Solutions", studio="Software Studio in Patras, Greece | PG AI Solutions", privacy="Privacy Policy | PG AI Solutions", terms="Terms of Use | PG AI Solutions"),
-  descs=dict(index="Custom websites and mini apps for small businesses in Patras and remotely across Greece. Clear scope, clean design and a working result.", services="Professional websites and e-shops, AI assistants for customer messages and appointments, and custom web applications. Clear scope and direct handover.", work="Selected work from PG AI Solutions: Routepal route optimization and Cash Flow personal finance.", studio="PG AI Solutions is a small software studio in Patras, Greece. We build websites and custom business tools.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website: content, accuracy of information, links to other sites and governing law."),
-  crumb="Home", og_alt="PG AI Solutions: websites, apps and optimization software from Patras, Greece",
+  titles=dict(index="Websites, AI Agents & SEO in Patras | PG AI Solutions", services="Web Design, AI Agents, SEO & Apps | PG AI Solutions", work="Our Work: Websites & Apps | PG AI Solutions", studio="Web Studio in Patras, Greece | PG AI Solutions", privacy="Privacy Policy | PG AI Solutions", terms="Terms of Use | PG AI Solutions"),
+  descs=dict(index="Websites, AI agents, SEO and custom apps for small businesses in Patras and across Greece. Clear scope, fast sites, real results.", services="Four services from one studio in Patras: websites and e-shops, AI agents for messages and bookings, SEO, and custom web apps.", work="Apps and websites built by PG AI Solutions: Routepal, Cash Flow, MathDecoded, Surplo and Cooking Made with Love.", studio="PG AI Solutions is a small software studio in Patras, Greece. We build websites and custom business tools.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website: content, accuracy of information, links to other sites and governing law."),
+  crumb="Home", og_alt="PG AI Solutions: websites, AI agents, SEO and apps from Patras, Greece",
   faq_head=("Questions", "Common <em>questions.</em>", "Short answers to what businesses ask us first."),
-  faq=[("How much does a website or an app cost?","The price comes from what the project needs, not the other way around. After a first conversation we send a written proposal with clear scope, timeline and cost, so there are no surprises later."),
-       ("How quickly do you reply?","Within one working day, with clear next steps and, when it fits, a proposal."),
-       ("Do you work with businesses outside Patras?","Yes. We are based in Patras, Greece, and work with both local and remote clients, in Greek and English."),
-       ("Who owns the website, the domain and the data?","You do. The domain and the accounts are yours, and your data stays yours, with export and backup."),
-       ("Can the app be used on a phone?","Yes. Custom apps can be designed for a clean phone and desktop experience."),
-       ("Do you handle launch and maintenance?","Yes. We include the agreed launch, handover and follow-up support."),
-       ("Can an AI assistant make mistakes?","Yes, like any person on the team. That is why it works within limits you set: unclear or sensitive cases go to you, you can read every conversation, and we test it on your own messages before it goes live."),
-       ("Where does my customers' data go?","The assistant sends the messages it handles to an AI provider to write the reply. Before we start, we explain in writing what is sent and why, and we agree the data terms with you. Your data stays yours.")],
+  faq=[("How much does a website or an app cost?","It depends on the scope. After a first call you get a written proposal with scope, timeline and cost."),
+       ("How quickly do you reply?","Within one working day."),
+       ("Do you work outside Patras?","Yes. We work locally and remotely, in Greek and English."),
+       ("Who owns the site, domain and data?","You do. Domain, accounts and data are yours."),
+       ("How long until SEO shows results?","Technical fixes help within weeks. Steady rankings usually take three to six months."),
+       ("Can an AI agent make mistakes?","Yes. So it works within limits you set, hands unclear cases to you and we test it on your own messages first."),
+       ("Where does my customers' data go?","Messages go to an AI provider to write the reply. We explain in writing what is sent and agree the terms with you first.")],
   skip="Skip to content",
-  hero=dict(tag="Custom websites & mini apps · Patras", h1=[("Websites and apps",0),("built around your business.",1)], sub="Simple, premium websites and focused mini apps for small businesses. Built clearly, handover cleanly, and used by real people.", cta="Discuss a project", link="See selected work", aria="Animation: a real route optimizer arranges scattered stops into the PG monogram, then into the shortest route of a working day", proof=[("1","clear scope"),("1","working day to reply"),("Custom","built for your workflow"),("EN / EL","bilingual delivery")]),
-  ask=dict(eyebrow="Tell us what you need", h="One sentence. <em>A clear plan.</em>", lead="Write it the way you would say it to a colleague. Within one working day you have a reply with the next steps.", note="Example plan for a project like this", q="I need a booking app that also builds the week's schedule by itself", chips=["Booking app","Bilingual website","Shift scheduling","Delivery routes","AI assistant for messages"], plan=[("Week 1","we learn how you work today"),("Weeks 2–4","we build the app and the automatic schedule"),("Week 5","testing with your own data, then handover")], cta="Describe your project"),
-  svc_head=("What we do", "Three clear <em>services.</em>", "Choose the practical result your business needs."),
-  svcs=[("Professional websites & e-shops","Modern, fast websites and online stores built to present your offer clearly and generate sales."),("AI assistants & automation","AI assistants that answer customer messages and book appointments, plus automations for requests and orders, set up around your business."),("Custom web apps & optimization","Focused tools for routing, planning and management, built around your real workflow.")],
-  work_head=("Selected work", "A small selection. <em>Built properly.</em>", "Two examples of custom software, with the detail kept where it matters."),
+  hero=dict(tag="Web studio · Patras", h1=[("Websites, AI agents and SEO",0),("that bring you customers.",1)], sub="Fast websites, AI that answers your customers, and SEO that gets you found. Plus the apps we build ourselves.", cta="Discuss a project", link="See selected work", aria="Animation: a real route optimizer arranges scattered stops into the PG monogram, then into the shortest route of a working day", proof=[("1","clear scope"),("1","working day to reply"),("Custom","built for your workflow"),("EN / EL","bilingual delivery")]),
+  ask=dict(eyebrow="Tell us what you need", h="One sentence. <em>A clear plan.</em>", lead="Write it as you would say it. You get a plan within one working day.", note="Example plan", q="I need a booking app that also builds the week's schedule by itself", chips=["Booking app","Bilingual website","Local SEO","AI agent for messages","Delivery routes"], plan=[("Week 1","we learn how you work today"),("Weeks 2–4","we build the app and the automatic schedule"),("Week 5","testing with your own data, then handover")], cta="Describe your project"),
+  svc_head=("What we do", "Four <em>services.</em>", "Pick the result you need. We handle the rest."),
+  svcs=[("Websites & e-shops","Fast, bilingual sites that turn visitors into enquiries."),("AI agents","Agents that answer messages and book appointments for you."),("SEO","Get found on Google in Patras and beyond."),("Custom apps","Tools for routes, bookings and daily operations.")],
+  work_head=("Our apps", "Built and <em>in use.</em>", "Apps and sites we designed, built and run."),
   all_work="View more work",
-  proc_head=("How we work", "Four steps, <em>each one checked.</em>", "Before we move to the next step, we check that the previous one solves your real problem."),
-  steps=[("Understand","We learn who will use it, what limits you have and what the real goal is, before any design or code."),("Design","We design the data, the logic and the screens together, so no expensive changes are needed later."),("Build","We deliver in small pieces and test with real scenarios, not only the ideal case."),("Launch & improve","We put it live, watch how it is used and keep improving it. The work does not stop at handover.")],
-  services_intro=("Services","What we <em>build.</em>","We take on a few projects at a time, so each one has our attention from the first conversation to launch and after."),
+  proc_head=("How we work", "Four steps, <em>each one checked.</em>", "Each step is checked before the next."),
+  steps=[("Understand","Who uses it and what the real goal is."),("Design","Data, logic and screens, planned together."),("Build","Small pieces, tested with real cases."),("Launch & improve","Live, measured and improved after handover.")],
+  services_intro=("Services","Websites, AI agents, <em>SEO and apps.</em>","Four services, one small team, a few projects at a time."),
   svc_detail=[
-   ("Professional websites & e-shops","Fast, modern websites and online stores that turn visitors into enquiries and customers.",["A focused website or e-shop built for your offer","Clear product, service and contact pages","Mobile-first responsive design","SEO-ready structure and analytics setup","Launch support and practical maintenance"]),
-   ("AI assistants & automation","AI assistants and simple automations that answer customers, book appointments and take repetitive work off your team.",["An assistant that answers customer messages on the channels you already use","Books, moves and cancels appointments in your calendar","Builds the schedule for the week for you","Passes anything unclear or sensitive to you or your staff","You decide what it may do on its own, and you can read every conversation","Connections to your existing tools, clear handover and staff guidance"]),
-   ("Custom web apps & optimization","Custom tools for field work, planning and team management.",["Route and schedule planning","Customer or booking management","Operational dashboards","Tools tailored to your daily workflow","Maintenance and future improvements"])],
-  work_intro=("Work","What we have <em>built.</em>","Every project started from a real problem a business had. See what we delivered and how it works."),
+   ("Websites & e-shops","Fast websites and online stores that turn visitors into customers.",["Website or e-shop built for your offer","Mobile-first, bilingual if needed","Fast loading and clean code","Launch and maintenance"]),
+   ("AI agents","AI agents that answer customers and book appointments for you.",["Replies on the channels you already use","Books, moves and cancels appointments","Hands unclear cases to you","You read every conversation"]),
+   ("SEO","Technical and local SEO so customers find you on Google.",["Technical audit and fixes","Titles, descriptions and structured data","Google Business Profile and local search","Monthly report in plain words"]),
+   ("Custom apps","Web apps for routes, bookings and daily operations.",["Route and schedule optimization","Customer and booking management","Dashboards for daily work","Works on phone and desktop"])],
+  work_intro=("Work","Our apps <em>and sites.</em>","Each one started from a real problem."),
   live="Visit live site",
-  studio_intro=("Studio","First we understand, <em>then we build.</em>","PG AI Solutions is a small studio based in Patras, Greece. We build premium websites and focused mini apps that fit the way each business really works."),
-  spec=[("Based in","Patras, Greece"),("What we build","Premium websites and focused mini apps"),("Languages","Greek & English"),("Clients","Local and remote"),("Approach","Understand first, then build")],
-  contact=dict(eyebrow="Contact", h="Tell us about <em>your project.</em>", lead="Write to us with what you want to achieve. We reply within one working day with the next steps and, when it fits, a proposal.", phone="Phone", email="Email", where="Studio", where_v="Patras, Greece", reply="Reply", reply_v="Within one working day",
+  studio_intro=("Studio","First we understand, <em>then we build.</em>","A small studio in Patras, Greece. Websites, AI agents, SEO and apps."),
+  spec=[("Based in","Patras, Greece"),("What we do","Websites, AI agents, SEO, apps"),("Languages","Greek & English"),("Clients","Local and remote"),("Approach","Understand first, then build")],
+  contact=dict(eyebrow="Contact", h="Tell us about <em>your project.</em>", lead="Tell us what you want to achieve. We reply within one working day.", phone="Phone", email="Email", where="Studio", where_v="Patras, Greece", reply="Reply", reply_v="Within one working day",
     consent='By sending this form you agree to our <a href="privacy.html">privacy policy</a>.', who1="New project", who2="Partnership", subj1="New project inquiry · PG AI Solutions", subj2="Collaboration inquiry · PG AI Solutions",
     name="Name", mail="Email", msg="Message", ph_msg="What do you need, in a few words?", send="Send message",
     t=dict(sending="Sending…", sent="Sent ✓", send="Send message", thanks="Thank you. We will reply to you soon.", fail="The message could not be sent. Please use the form again or call +30 697 191 9078.")),
-  band=("A few projects at a time","We work with <em>a few clients</em> at once.","That way every project has our attention from the first meeting to delivery. Tell us about yours.","Book a meeting"),
-  start_head=("How we start", "From first call <em>to proposal.</em>", "First we understand your business. The price comes from what the project needs, not the other way around."),
-  start=[("Conversation","A call or a meeting to understand what you want to achieve and who will use it."),("Proposal","A written proposal with what the project includes, the timeline and the cost. No surprises later."),("Delivery","Design and build in stages, with a working version in your hands early.")],
-  packages=dict(head=("Ways to start","Choose the smallest useful <em>scope.</em>","A starting point, shaped into a clear written proposal."), items=[("1","Professional website or e-shop","Essential pages, mobile-first design, SEO setup and launch.","Request a quote"),("2","AI automation","One focused workflow, AI assistant or request-management process.","Discuss your workflow"),("3","Custom web solution","A tailored application with integrations, reporting or optimization.","Book a free assessment")]),
+  band=("A few projects at a time","We work with <em>a few clients</em> at once.","So yours gets our full attention.","Book a meeting"),
+  start_head=("How we start", "From first call <em>to proposal.</em>", "The price follows the scope."),
+  start=[("Call","What you want and who will use it."),("Proposal","Scope, timeline and cost, in writing."),("Delivery","Built in stages, working early.")],
+  packages=dict(head=("Ways to start","Start with the smallest useful <em>scope.</em>","Each one becomes a written proposal."), items=[("1","Website or e-shop","Essential pages, SEO setup and launch.","Request a quote"),("2","AI agent","One agent for messages or bookings.","Discuss your workflow"),("3","SEO audit","Technical check and a clear fix list.","Request an audit"),("4","Custom app","A tool built around your workflow.","Book a free assessment")]),
   budget=dict(label="Budget", opts=["Not sure yet","€2,000 – €5,000","€5,000 – €15,000","€15,000+"]),
   privacy="Privacy policy", privacy_href="privacy.html",
  ),
  "el": dict(
   lang="el", locale="el_GR", theme="Εναλλαγή ανοιχτού / σκούρου θέματος", other="en", other_label="EN",
   nav=dict(index="Αρχική", services="Υπηρεσίες", work="Έργα", studio="Studio", contact="Επικοινωνία"),
-  titles=dict(index="Κατασκευή Ιστοσελίδων & Εφαρμογών, Πάτρα | PG AI Solutions", services="Ιστοσελίδες, Εφαρμογές & Λογισμικό | PG AI Solutions", work="Έργα: Ιστοσελίδες & Εφαρμογές | PG AI Solutions", studio="Studio Ανάπτυξης Λογισμικού στην Πάτρα | PG AI Solutions", privacy="Πολιτική Απορρήτου | PG AI Solutions", terms="Όροι Χρήσης | PG AI Solutions"),
-  descs=dict(index="Επαγγελματικές ιστοσελίδες και custom αυτοματισμοί για μικρές επιχειρήσεις στην Πάτρα και εξ αποστάσεως. Καθαρό πλάνο και λειτουργικό αποτέλεσμα.", services="Επαγγελματικές ιστοσελίδες και e-shops, AI βοηθοί για μηνύματα και ραντεβού, και custom web εφαρμογές. Καθαρό πεδίο και σαφή παράδοση.", work="Επιλεγμένα έργα της PG AI Solutions: Routepal για βελτιστοποίηση διαδρομών και Cash Flow.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Φτιάχνουμε επαγγελματικές ιστοσελίδες και custom εργαλεία για επιχειρήσεις.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο τα κρατάμε και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλους ιστότοπους και εφαρμοστέο δίκαιο."),
-  crumb="Αρχική", og_alt="PG AI Solutions: ιστοσελίδες, εφαρμογές και λογισμικό βελτιστοποίησης από την Πάτρα",
+  titles=dict(index="Κατασκευή Ιστοσελίδων, SEO & AI Πάτρα | PG AI Solutions", services="Ιστοσελίδες, AI Agents, SEO & Εφαρμογές | PG AI Solutions", work="Έργα: Εφαρμογές & Ιστοσελίδες | PG AI Solutions", studio="Studio Ιστοσελίδων στην Πάτρα | PG AI Solutions", privacy="Πολιτική Απορρήτου | PG AI Solutions", terms="Όροι Χρήσης | PG AI Solutions"),
+  descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Γρήγορα sites, πραγματικά αποτελέσματα.", services="Τέσσερις υπηρεσίες από ένα studio στην Πάτρα: ιστοσελίδες και e-shops, AI agents για μηνύματα και ραντεβού, SEO και custom εφαρμογές.", work="Εφαρμογές και ιστοσελίδες της PG AI Solutions: Routepal, Cash Flow, MathDecoded, Surplo και Cooking Made with Love.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Φτιάχνουμε ιστοσελίδες, AI agents, SEO και εφαρμογές για επιχειρήσεις.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο τα κρατάμε και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλους ιστότοπους και εφαρμοστέο δίκαιο."),
+  crumb="Αρχική", og_alt="PG AI Solutions: ιστοσελίδες, AI agents, SEO και εφαρμογές από την Πάτρα",
   faq_head=("Ερωτήσεις", "Συχνές <em>ερωτήσεις.</em>", "Σύντομες απαντήσεις σε όσα μας ρωτούν πρώτα οι επιχειρήσεις."),
-  faq=[("Πόσο κοστίζει η κατασκευή ιστοσελίδας ή εφαρμογής;","Η τιμή βγαίνει από το τι χρειάζεται το έργο, όχι το αντίστροφο. Μετά την πρώτη κουβέντα στέλνουμε γραπτή πρόταση με το τι περιλαμβάνει, το χρονοδιάγραμμα και το κόστος, χωρίς εκπλήξεις αργότερα."),
-       ("Σε πόσο χρόνο απαντάτε;","Μέσα σε μία εργάσιμη, με σαφή επόμενα βήματα και, όπου ταιριάζει, πρόταση συνεργασίας."),
-       ("Δουλεύετε με επιχειρήσεις εκτός Πάτρας;","Ναι. Η έδρα μας είναι στην Πάτρα και δουλεύουμε με τοπικούς και απομακρυσμένους πελάτες, στα ελληνικά και στα αγγλικά."),
-       ("Σε ποιον ανήκουν η ιστοσελίδα, το domain και τα δεδομένα;","Σε εσάς. Το domain και οι λογαριασμοί είναι δικά σας, και τα δεδομένα μένουν δικά σας, με εξαγωγή και αντίγραφο."),
-       ("Μπορεί η εφαρμογή να χρησιμοποιηθεί στο κινητό;","Ναι. Οι custom εφαρμογές μπορούν να σχεδιαστούν καθαρά για κινητό και υπολογιστή."),
-       ("Αναλαμβάνετε δημοσίευση και συντήρηση;","Ναι. Περιλαμβάνουμε την συμφωνημένη δημοσίευση, παράδοση και μετέπειτα υποστήριξη."),
-       ("Μπορεί ένας AI βοηθός να κάνει λάθη;","Ναι, όπως κάθε άνθρωπος της ομάδας. Γι' αυτό δουλεύει μέσα σε όρια που βάζετε εσείς: τα ασαφή ή ευαίσθητα περνούν σε εσάς, μπορείτε να διαβάσετε κάθε συνομιλία, και τον δοκιμάζουμε στα δικά σας μηνύματα πριν ξεκινήσει."),
-       ("Πού πηγαίνουν τα δεδομένα των πελατών μου;","Ο βοηθός στέλνει τα μηνύματα που διαχειρίζεται σε έναν πάροχο AI για να γράψει την απάντηση. Πριν ξεκινήσουμε, σας εξηγούμε γραπτά τι στέλνεται και γιατί, και συμφωνούμε μαζί σας τους όρους για τα δεδομένα. Τα δεδομένα μένουν δικά σας.")],
+  faq=[("Πόσο κοστίζει μια ιστοσελίδα ή εφαρμογή;","Εξαρτάται από το πεδίο. Μετά την πρώτη κουβέντα παίρνετε γραπτή πρόταση με πεδίο, χρόνο και κόστος."),
+       ("Σε πόσο χρόνο απαντάτε;","Μέσα σε μία εργάσιμη."),
+       ("Δουλεύετε εκτός Πάτρας;","Ναι. Τοπικά και εξ αποστάσεως, στα ελληνικά και στα αγγλικά."),
+       ("Σε ποιον ανήκουν το site, το domain και τα δεδομένα;","Σε εσάς. Domain, λογαριασμοί και δεδομένα είναι δικά σας."),
+       ("Σε πόσο καιρό φαίνεται το SEO;","Οι τεχνικές διορθώσεις βοηθούν σε εβδομάδες. Σταθερές θέσεις θέλουν συνήθως τρεις έως έξι μήνες."),
+       ("Μπορεί ένας AI agent να κάνει λάθη;","Ναι. Γι' αυτό δουλεύει σε όρια που βάζετε εσείς, περνά τα ασαφή σε εσάς και τον δοκιμάζουμε πρώτα στα δικά σας μηνύματα."),
+       ("Πού πηγαίνουν τα δεδομένα των πελατών μου;","Τα μηνύματα πάνε σε πάροχο AI για να γραφτεί η απάντηση. Σας εξηγούμε γραπτά τι στέλνεται και συμφωνούμε τους όρους πριν ξεκινήσουμε.")],
   skip="Μετάβαση στο περιεχόμενο",
-  hero=dict(tag="Custom ιστοσελίδες & mini εφαρμογές · Πάτρα", h1=[("Ιστοσελίδες και εφαρμογές",0),("φτιαγμένες για την επιχείρησή σας.",1)], sub="Απλές, premium ιστοσελίδες και στοχευμένες mini εφαρμογές για μικρές επιχειρήσεις. Καθαρή υλοποίηση και σαφής παράδοση.", cta="Συζητήστε το έργο σας", link="Δείτε επιλεγμένα έργα", aria="Κινούμενη εικόνα: ένας πραγματικός αλγόριθμος βελτιστοποίησης τακτοποιεί σκόρπιες στάσεις στο μονόγραμμα PG και μετά στη συντομότερη διαδρομή μιας εργάσιμης μέρας", proof=[("1","καθαρό πεδίο"),("1","εργάσιμη για απάντηση"),("Custom","για τη δική σας ροή"),("EL / EN","δίγλωσση παράδοση")]),
-  ask=dict(eyebrow="Πείτε μας τι χρειάζεστε", h="Μια πρόταση. <em>Ένα καθαρό πλάνο.</em>", lead="Γράψτε το όπως θα το λέγατε σε έναν συνεργάτη. Μέσα σε μία εργάσιμη έχετε απάντηση με τα επόμενα βήματα.", note="Ενδεικτικό πλάνο για ένα τέτοιο έργο", q="Θέλω εφαρμογή για ραντεβού που βγάζει μόνη της το πρόγραμμα της εβδομάδας", chips=["Εφαρμογή κρατήσεων","Δίγλωσση ιστοσελίδα","Πρόγραμμα βαρδιών","Δρομολόγια","AI βοηθός για μηνύματα"], plan=[("Εβδ. 1","μαθαίνουμε πώς δουλεύετε σήμερα"),("Εβδ. 2–4","φτιάχνουμε την εφαρμογή και το αυτόματο πρόγραμμα"),("Εβδ. 5","δοκιμή με τα δικά σας δεδομένα και παράδοση")], cta="Περιγράψτε το έργο σας"),
-  svc_head=("Τι κάνουμε", "Τρεις σαφείς <em>υπηρεσίες.</em>", "Επιλέγουμε το πρακτικό αποτέλεσμα που χρειάζεται η επιχείρησή σας."),
-  svcs=[("Επαγγελματικές ιστοσελίδες & e-shop","Modern, γρήγορες ιστοσελίδες και ηλεκτρονικά καταστήματα που παρουσιάζουν καθαρά την προσφορά και διευκολύνουν τις πωλήσεις."),("AI βοηθοί & αυτοματισμοί","AI βοηθοί που απαντούν στα μηνύματα των πελατών και κλείνουν ραντεβού, μαζί με αυτοματισμούς για αιτήματα και παραγγελίες, στημένοι γύρω από την επιχείρησή σας."),("Custom web εφαρμογές & βελτιστοποίηση","Εξειδικευμένα εργαλεία για δρομολόγηση, προγραμματισμό και διαχείριση, χτισμένα γύρω από τη δική σας δουλειά.")],
-  work_head=("Επιλεγμένα έργα", "Μικρή επιλογή. <em>Σωστή υλοποίηση.</em>", "Δύο παραδείγματα custom λογισμικού, με τη λεπτομέρεια εκεί που πραγματικά χρειάζεται."),
+  hero=dict(tag="Web studio · Πάτρα", h1=[("Ιστοσελίδες, AI agents και SEO",0),("που φέρνουν πελάτες.",1)], sub="Γρήγορα sites, AI που απαντά στους πελάτες σας και SEO για να σας βρίσκουν. Και οι εφαρμογές που φτιάχνουμε εμείς.", cta="Συζητήστε το έργο σας", link="Δείτε επιλεγμένα έργα", aria="Κινούμενη εικόνα: ένας πραγματικός αλγόριθμος βελτιστοποίησης τακτοποιεί σκόρπιες στάσεις στο μονόγραμμα PG και μετά στη συντομότερη διαδρομή μιας εργάσιμης μέρας", proof=[("1","καθαρό πεδίο"),("1","εργάσιμη για απάντηση"),("Custom","για τη δική σας ροή"),("EL / EN","δίγλωσση παράδοση")]),
+  ask=dict(eyebrow="Πείτε μας τι χρειάζεστε", h="Μια πρόταση. <em>Ένα καθαρό πλάνο.</em>", lead="Γράψτε το όπως θα το λέγατε. Πλάνο μέσα σε μία εργάσιμη.", note="Ενδεικτικό πλάνο", q="Θέλω εφαρμογή για ραντεβού που βγάζει μόνη της το πρόγραμμα της εβδομάδας", chips=["Εφαρμογή κρατήσεων","Δίγλωσση ιστοσελίδα","Τοπικό SEO","AI agent για μηνύματα","Δρομολόγια"], plan=[("Εβδ. 1","μαθαίνουμε πώς δουλεύετε σήμερα"),("Εβδ. 2–4","φτιάχνουμε την εφαρμογή και το αυτόματο πρόγραμμα"),("Εβδ. 5","δοκιμή με τα δικά σας δεδομένα και παράδοση")], cta="Περιγράψτε το έργο σας"),
+  svc_head=("Τι κάνουμε", "Τέσσερις <em>υπηρεσίες.</em>", "Διαλέξτε το αποτέλεσμα. Τα υπόλοιπα τα αναλαμβάνουμε."),
+  svcs=[("Ιστοσελίδες & e-shops","Γρήγορα, δίγλωσσα sites που φέρνουν αιτήματα."),("AI agents","Agents που απαντούν σε μηνύματα και κλείνουν ραντεβού."),("SEO","Να σας βρίσκουν στο Google, στην Πάτρα και παντού."),("Custom εφαρμογές","Εργαλεία για δρομολόγια, κρατήσεις και καθημερινή δουλειά.")],
+  work_head=("Οι εφαρμογές μας", "Φτιαγμένες και <em>σε χρήση.</em>", "Εφαρμογές και sites που σχεδιάσαμε, φτιάξαμε και τρέχουμε."),
   all_work="Δείτε περισσότερα",
-  proc_head=("Πώς δουλεύουμε", "Τέσσερα βήματα, <em>με έλεγχο σε καθένα.</em>", "Πριν προχωρήσουμε στο επόμενο βήμα, ελέγχουμε ότι το προηγούμενο λύνει το πραγματικό σας πρόβλημα."),
-  steps=[("Κατανόηση","Μαθαίνουμε ποιοι θα το χρησιμοποιούν, τι περιορισμούς έχετε και ποιος είναι ο πραγματικός στόχος, πριν από σχέδιο ή κώδικα."),("Σχεδιασμός","Σχεδιάζουμε μαζί τα δεδομένα, τη λογική και τις οθόνες, ώστε να μη χρειαστούν ακριβές αλλαγές αργότερα."),("Υλοποίηση","Παραδίδουμε σε μικρά κομμάτια και δοκιμάζουμε με πραγματικά σενάρια, όχι μόνο με την ιδανική περίπτωση."),("Παράδοση & βελτίωση","Το βγάζουμε στον αέρα, βλέπουμε πώς χρησιμοποιείται και το βελτιώνουμε. Η δουλειά δεν σταματά στην παράδοση.")],
-  services_intro=("Υπηρεσίες","Τι <em>φτιάχνουμε.</em>","Αναλαμβάνουμε λίγα έργα κάθε φορά, ώστε το καθένα να έχει την προσοχή μας από την πρώτη κουβέντα μέχρι την παράδοση και μετά."),
+  proc_head=("Πώς δουλεύουμε", "Τέσσερα βήματα, <em>με έλεγχο σε καθένα.</em>", "Κάθε βήμα ελέγχεται πριν το επόμενο."),
+  steps=[("Κατανόηση","Ποιοι θα το χρησιμοποιούν και ποιος είναι ο στόχος."),("Σχεδιασμός","Δεδομένα, λογική και οθόνες, μαζί."),("Υλοποίηση","Μικρά κομμάτια, δοκιμή με πραγματικά σενάρια."),("Παράδοση & βελτίωση","Στον αέρα, με μέτρηση και βελτιώσεις μετά.")],
+  services_intro=("Υπηρεσίες","Ιστοσελίδες, AI agents, <em>SEO και εφαρμογές.</em>","Τέσσερις υπηρεσίες, μια μικρή ομάδα, λίγα έργα κάθε φορά."),
   svc_detail=[
-   ("Επαγγελματικές ιστοσελίδες & e-shops","Γρήγορες, modern ιστοσελίδες και ηλεκτρονικά καταστήματα που παρουσιάζουν καθαρά την προσφορά και διευκολύνουν την αγορά.",["Website ή e-shop χτισμένο γύρω από την επιχείρησή σας","Καθαρά σελίδες προϊόντων, υπηρεσιών και επικοινωνίας","Responsive σχεδιασμό για κάθε συσκευή","SEO-ready δομή και analytics setup","Δημοσίευση και πρακτική συντήρηση"]),
-   ("AI βοηθοί & αυτοματισμοί","AI βοηθοί και απλοί αυτοματισμοί που απαντούν στους πελάτες, κλείνουν ραντεβού και παίρνουν την επαναλαμβανόμενη δουλειά από την ομάδα σας.",["Βοηθός που απαντά στα μηνύματα των πελατών στα κανάλια που ήδη χρησιμοποιείτε","Κλείνει, μετακινεί και ακυρώνει ραντεβού στο ημερολόγιό σας","Φτιάχνει για εσάς το πρόγραμμα της εβδομάδας","Ό,τι είναι ασαφές ή ευαίσθητο το περνά σε εσάς ή στο προσωπικό σας","Εσείς αποφασίζετε τι επιτρέπεται να κάνει μόνος του και μπορείτε να διαβάσετε κάθε συνομιλία","Σύνδεση με τα εργαλεία που ήδη χρησιμοποιείτε, σαφής παράδοση και καθοδήγηση προσωπικού"]),
-   ("Custom web εφαρμογές & λύσεις βελτιστοποίησης","Εξειδικευμένα εργαλεία για πεδία δουλειάς, προγραμματισμό και διαχείριση.",["Δρομολόγηση και προγράμματα","Διαχείριση πελατών ή κρατήσεων","Πίνακες για καθημερινές λειτουργίες","Εργαλεία φτιαγμένα γύρω από τη δική σας δουλειά","Συντήρηση και μελλοντικές βελτιώσεις"])],
-  work_intro=("Έργα","Τι έχουμε <em>φτιάξει.</em>","Κάθε έργο ξεκίνησε από ένα πραγματικό πρόβλημα μιας επιχείρησης. Δείτε τι παραδώσαμε και πώς δουλεύει."),
+   ("Ιστοσελίδες & e-shops","Γρήγορες ιστοσελίδες και e-shops που κάνουν τους επισκέπτες πελάτες.",["Site ή e-shop για τη δική σας προσφορά","Mobile-first, και δίγλωσσο αν χρειάζεται","Γρήγορη φόρτωση, καθαρός κώδικας","Δημοσίευση και συντήρηση"]),
+   ("AI agents","AI agents που απαντούν στους πελάτες και κλείνουν ραντεβού για εσάς.",["Απαντά στα κανάλια που ήδη έχετε","Κλείνει, μετακινεί και ακυρώνει ραντεβού","Περνά τα ασαφή σε εσάς","Βλέπετε κάθε συνομιλία"]),
+   ("SEO","Τεχνικό και τοπικό SEO για να σας βρίσκουν στο Google.",["Τεχνικός έλεγχος και διορθώσεις","Τίτλοι, περιγραφές και structured data","Google Business Profile και τοπική αναζήτηση","Μηνιαία αναφορά σε απλά λόγια"]),
+   ("Custom εφαρμογές","Web εφαρμογές για δρομολόγια, κρατήσεις και καθημερινή δουλειά.",["Βελτιστοποίηση διαδρομών και προγράμματος","Διαχείριση πελατών και κρατήσεων","Πίνακες για την καθημερινή δουλειά","Δουλεύει σε κινητό και υπολογιστή"])],
+  work_intro=("Έργα","Οι εφαρμογές <em>και τα sites μας.</em>","Το καθένα ξεκίνησε από ένα πραγματικό πρόβλημα."),
   live="Δείτε το live",
-  studio_intro=("Studio","Πρώτα καταλαβαίνουμε, <em>μετά υλοποιούμε.</em>","Η PG AI Solutions είναι μικρό studio με έδρα την Πάτρα. Φτιάχνουμε premium ιστοσελίδες και στοχευμένες mini εφαρμογές που ταιριάζουν στον τρόπο που δουλεύει πραγματικά κάθε επιχείρηση."),
-  spec=[("Έδρα","Πάτρα, Ελλάδα"),("Τι φτιάχνουμε","Ιστοσελίδες, εφαρμογές, λογισμικό βελτιστοποίησης"),("Γλώσσες","Ελληνικά & αγγλικά"),("Πελάτες","Στην Πάτρα και εξ αποστάσεως"),("Προσέγγιση","Πρώτα κατανόηση, μετά υλοποίηση")],
-  contact=dict(eyebrow="Επικοινωνία", h="Πείτε μας για <em>το έργο σας.</em>", lead="Γράψτε μας τι θέλετε να πετύχετε. Απαντάμε μέσα σε μία εργάσιμη με τα επόμενα βήματα και, όταν ταιριάζει, με πρόταση συνεργασίας.", phone="Τηλέφωνο", email="Email", where="Studio", where_v="Πάτρα, Ελλάδα", reply="Απάντηση", reply_v="Μέσα σε μία εργάσιμη",
+  studio_intro=("Studio","Πρώτα καταλαβαίνουμε, <em>μετά υλοποιούμε.</em>","Μικρό studio στην Πάτρα. Ιστοσελίδες, AI agents, SEO και εφαρμογές."),
+  spec=[("Έδρα","Πάτρα, Ελλάδα"),("Τι κάνουμε","Ιστοσελίδες, AI agents, SEO, εφαρμογές"),("Γλώσσες","Ελληνικά & αγγλικά"),("Πελάτες","Στην Πάτρα και εξ αποστάσεως"),("Προσέγγιση","Πρώτα κατανόηση, μετά υλοποίηση")],
+  contact=dict(eyebrow="Επικοινωνία", h="Πείτε μας για <em>το έργο σας.</em>", lead="Πείτε μας τι θέλετε να πετύχετε. Απαντάμε μέσα σε μία εργάσιμη.", phone="Τηλέφωνο", email="Email", where="Studio", where_v="Πάτρα, Ελλάδα", reply="Απάντηση", reply_v="Μέσα σε μία εργάσιμη",
     consent='Με την αποστολή συμφωνείτε με την <a href="privacy.html">πολιτική απορρήτου</a>.', who1="Νέο έργο", who2="Συνεργασία", subj1="Νέο αίτημα έργου · PG AI Solutions", subj2="Πρόταση συνεργασίας · PG AI Solutions",
     name="Όνομα", mail="Email", msg="Μήνυμα", ph_msg="Τι χρειάζεστε, με λίγα λόγια;", send="Αποστολή μηνύματος",
     t=dict(sending="Αποστολή…", sent="Εστάλη ✓", send="Αποστολή μηνύματος", thanks="Ευχαριστούμε. Θα σας απαντήσουμε σύντομα.", fail="Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά τη φόρμα ή καλέστε στο +30 697 191 9078.")),
-  band=("Λίγα έργα κάθε φορά","Δουλεύουμε με <em>λίγους πελάτες</em> ταυτόχρονα.","Έτσι κάθε έργο έχει την προσοχή μας από την πρώτη συνάντηση μέχρι την παράδοση. Πείτε μας για το δικό σας.","Κλείστε μια συνάντηση"),
-  start_head=("Πώς ξεκινάμε", "Από την πρώτη κουβέντα <em>στην πρόταση.</em>", "Πρώτα καταλαβαίνουμε την επιχείρησή σας. Η τιμή βγαίνει από το τι χρειάζεται το έργο, όχι το αντίστροφο."),
-  start=[("Γνωριμία","Μια κουβέντα, από κοντά ή online, για να καταλάβουμε τι θέλετε να πετύχετε και ποιοι θα το χρησιμοποιούν."),("Πρόταση","Γραπτή πρόταση με το τι περιλαμβάνει το έργο, το χρονοδιάγραμμα και το κόστος. Χωρίς εκπλήξεις αργότερα."),("Υλοποίηση","Σχεδιασμός και ανάπτυξη σε στάδια, με μια έκδοση που δουλεύει στα χέρια σας από νωρίς.")],
-  packages=dict(head=("Τρόποι να ξεκινήσετε","Επιλέξτε το μικρότερο χρήσιμο <em>πεδίο.</em>","Ένα σημείο εκκίνησης που γίνεται σαφή γραπτή πρόταση."), items=[("1","Επαγγελματική ιστοσελίδα ή e-shop","Βασικές σελίδες, mobile-first σχεδιασμός, SEO setup και δημοσίευση.","Ζητήστε προσφορά"),("2","AI αυτοματισμός","Μία στοχευμένη ροή εργασίας, AI βοηθός ή διαχείριση αιτημάτων.","Συζητήστε τη ροή σας"),("3","Custom web λύση","Εξειδικευμένη εφαρμογή με integrations, αναφορές ή βελτιστοποίηση.","Κλείστε δωρεάν αξιολόγηση")]),
+  band=("Λίγα έργα κάθε φορά","Δουλεύουμε με <em>λίγους πελάτες</em> ταυτόχρονα.","Έτσι το δικό σας έχει όλη μας την προσοχή.","Κλείστε μια συνάντηση"),
+  start_head=("Πώς ξεκινάμε", "Από την πρώτη κουβέντα <em>στην πρόταση.</em>", "Η τιμή ακολουθεί το πεδίο."),
+  start=[("Γνωριμία","Τι θέλετε και ποιοι θα το χρησιμοποιούν."),("Πρόταση","Πεδίο, χρόνος και κόστος, γραπτά."),("Υλοποίηση","Σε στάδια, με κάτι που δουλεύει από νωρίς.")],
+  packages=dict(head=("Τρόποι να ξεκινήσετε","Ξεκινήστε από το μικρότερο χρήσιμο <em>πεδίο.</em>","Το καθένα γίνεται γραπτή πρόταση."), items=[("1","Ιστοσελίδα ή e-shop","Βασικές σελίδες, SEO setup και δημοσίευση.","Ζητήστε προσφορά"),("2","AI agent","Ένας agent για μηνύματα ή ραντεβού.","Συζητήστε τη ροή σας"),("3","Έλεγχος SEO","Τεχνικός έλεγχος και σαφής λίστα διορθώσεων.","Ζητήστε έλεγχο"),("4","Custom εφαρμογή","Εργαλείο γύρω από τη δική σας δουλειά.","Κλείστε δωρεάν αξιολόγηση")]),
   budget=dict(label="Προϋπολογισμός", opts=["Δεν ξέρω ακόμα","2.000 – 5.000 €","5.000 – 15.000 €","15.000 € +"]),
   privacy="Πολιτική απορρήτου", privacy_href="privacy.html",
  ),
@@ -237,8 +264,8 @@ def steps(L):
 
 def page_index(L, pre):
     t = T[L]; h = t["hero"]
-    more = "Περισσότερα" if L=="el" else "Learn more"
-    rows = "".join(f'<a class="scard rv" href="services.html#s{i+1}"><span class="sn">0{i+1}</span><svg class="smark" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12 L14 4 L26 10 L40 3" fill="none" stroke="url(#sg)" stroke-width="1.5"/><rect x="0" y="10" width="4" height="4" fill="#0593C6"/><rect x="38" y="1" width="4" height="4" fill="#D83995"/></svg><h3 class="h3">{a}</h3><p>{b}</p><span class="smore">{more} <i aria-hidden="true">→</i></span></a>' for i,(a,b) in enumerate(t["svcs"]))
+    more = "Δείτε" if L=="el" else "More on"
+    rows = "".join(f'<a class="scard rv" href="services.html#s{i+1}" aria-label="{more} {a}"><span class="sn">0{i+1}</span><svg class="smark" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12 L14 4 L26 10 L40 3" fill="none" stroke="url(#sg)" stroke-width="1.5"/><rect x="0" y="10" width="4" height="4" fill="#0593C6"/><rect x="38" y="1" width="4" height="4" fill="#D83995"/></svg><h3 class="h3">{a}</h3><p>{b}</p><span class="smore">{more} <i aria-hidden="true">→</i></span></a>' for i,(a,b) in enumerate(t["svcs"]))
     k = 0; lines = []
     for txt, acc in h["h1"]:
         ws = []
@@ -247,6 +274,7 @@ def page_index(L, pre):
         lines.append(" ".join(ws))
     h1 = lines[0] + "<br>" + " ".join(lines[1:])
     a = t["ask"]
+    hpanel = '<nav class="hpanel fade" style="--d:1300ms" aria-label="' + t["nav"]["services"] + '"><span class="eyebrow">' + t["svc_head"][0] + '</span>' + "".join(f'<a href="services.html#s{i+1}"><span class="n">0{i+1}</span><b>{x}</b><i aria-hidden="true">→</i></a>' for i,(x,_) in enumerate(t["svcs"])) + f'<a class="hp-work" href="work.html"><span class="n">↗</span><b>{t["work_head"][0]}</b><i aria-hidden="true">→</i></a></nav>'
     chips = "".join(f"<span>{c}</span>" for c in a["chips"])
     plan = f'<small>{a["note"]}</small>' + "".join(f"<div><b>{x}</b> · {y}</div>" for x, y in a["plan"])
     return f'''<section class="hero" aria-labelledby="hero-h"><canvas role="img" aria-label="{h["aria"]}"></canvas>
@@ -254,13 +282,12 @@ def page_index(L, pre):
 <div class="stage"></div>
 <div class="hero-txt hero-sub"><p class="lead fade" style="--d:850ms">{h["sub"]}</p>
 <div class="hero-act fade" style="--d:1000ms"><a class="btn" href="#contact">{h["cta"]} <i aria-hidden="true">→</i></a><a class="txtlink" href="work.html">{h["link"]}</a></div></div>
-<div class="phones fade" style="--d:1300ms" aria-hidden="true"><figure class="phone p1"><img src="{pre}assets/work/routepal.webp?v={V}" width="480" height="1038" alt=""></figure><figure class="phone p2"><img src="{pre}assets/work/cashflow.webp?v={V}" width="480" height="1038" alt=""></figure></div></div>
+{hpanel}</div>
 </section>
 <section class="sec ask"><div class="wrap"><div class="sec-head"><span class="eyebrow">{a["eyebrow"]}</span><h2 class="h2">{a["h"]}</h2><p class="lead">{a["lead"]}</p></div>
 <div class="prompt" data-q="{html.escape(a["q"], quote=True)}"><p class="pin" aria-label="{html.escape(a["q"], quote=True)}"></p><div class="chips">{chips}</div><div class="plan">{plan}</div><a class="btn" href="#contact">{a["cta"]} <i aria-hidden="true">→</i></a></div></div></section>
 <section class="sec"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#3FB4E0"/><stop offset="1" stop-color="#F06BB4"/></linearGradient></defs></svg><div class="wrap">{sec_head(t["svc_head"])}<div class="sgrid">{rows}</div></div></section>
 <section class="sec alt"><div class="wrap">{sec_head(t["work_head"])}{strip(L, pre)}<p style="margin-top:32px"><a class="btn line" href="work.html">{t["all_work"]} <i aria-hidden="true">→</i></a></p></div></section>
-<section class="sec"><div class="wrap">{sec_head(t["proc_head"])}{steps(L)}</div></section>
 <section class="cta-band"><div class="wrap"><div><span class="eyebrow">{t["band"][0]}</span><h2 class="h2">{t["band"][1]}</h2><p class="lead">{t["band"][2]}</p></div><a class="btn" href="#contact">{t["band"][3]} <i aria-hidden="true">→</i></a></div></section>
 '''
 
@@ -277,7 +304,7 @@ def faq_sec(L):
 def packages_sec(L):
     t = T[L]["packages"]
     items = "".join(f'<div class="step"><span class="n">{n}</span><h3 class="h3">{name}</h3><p>{desc}</p><p><a class="txtlink" href="#contact">{cta} <i aria-hidden="true">→</i></a></p></div>' for n,name,desc,cta in t["items"])
-    return f'<section class="sec alt"><div class="wrap">{sec_head(t["head"])}<div class="steps steps3">{items}</div></div></section>'
+    return f'<section class="sec alt"><div class="wrap">{sec_head(t["head"])}<div class="steps">{items}</div></div></section>'
 
 def page_services(L, pre):
     t = T[L]; out = []
@@ -294,7 +321,7 @@ def page_work(L, pre):
         st = ('<div class="stats">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in d["stats"]) + '</div>') if d["stats"] else ""
         li = "".join(f"<li>{x}</li>" for x in d["pts"]); tg = "".join(f"<span>{x}</span>" for x in d["tags"])
         cls = "status live" if d["status"] == "Live" else "status"
-        out.append(f'''<article class="proj" id="{pj["id"]}"><div class="pshot"><img src="{pre}assets/work/{pj["img"]}.webp?v={V}" width="480" height="1038" alt="{d["name"]}: {d["kind"].lower()}{" — screenshot" if L=="en" else " — στιγμιότυπο"}" loading="lazy" decoding="async"></div>
+        out.append(f'''<article class="proj" id="{pj["id"]}"><div class="pshot"><img src="{pre}assets/work/{pj["img"]}.webp?v={V}" width="480" height="1038" alt="{d["name"]}: {d["kind"].lower()}{", screenshot" if L=="en" else ", στιγμιότυπο"}" loading="lazy" decoding="async"></div>
 <div class="pbody"><span class="eyebrow">{d["kind"]}</span><h2 class="h2">{d["name"]}</h2><span class="{cls}">{d["status"]}</span><p class="lead">{d["desc"]}</p>{st}<ul class="plist">{li}</ul><div class="tags">{tg}</div>{live}</div></article>''')
     return intro(t["work_intro"], L, "work") + f'<section><div class="wrap">{"".join(out)}</div></section>'
 
@@ -324,8 +351,8 @@ def contact(L):
 
 def footer(L, pre):
     t = T[L]; n = t["nav"]
-    links = "".join(f'<a href="{fn(k)}">{n[k]}</a>' for k in PAGES[1:])
-    legal = ("Legal details: Business name — Pending / VAT: — / GEMI: — / Headquarters: Patras, Greece" if L=="en" else "Νομικά στοιχεία: Επωνυμία — σε προσδιορισμό / ΑΦΜ: — / ΓΕΜΗ: — / Έδρα: Πάτρα, Ελλάδα")
+    links = "".join(f'<a href="{fn(k)}">{n[k]}</a>' for k in PAGES)
+    legal = ("Legal details (business name, VAT, GEMI) to be added · Patras, Greece" if L=="en" else "Νομικά στοιχεία (επωνυμία, ΑΦΜ, ΓΕΜΗ) θα προστεθούν · Πάτρα, Ελλάδα")
     return f'''<footer class="ft"><div class="wrap"><div><span>© 2026 PG AI Solutions · {T[L]["contact"]["where_v"]}</span><small>{legal}</small></div><nav aria-label="Footer">{links}<a href="{t["privacy_href"]}">{t["privacy"]}</a><a href="terms.html">{"Terms of use" if L=="en" else "Όροι χρήσης"}</a></nav></div></footer>
 <script src="{pre}assets/site.js?v={V}" defer></script>
 </body>
