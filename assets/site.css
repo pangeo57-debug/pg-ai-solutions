@@ -105,7 +105,7 @@ html[lang="el"] .hero .h1{font-size:clamp(1.9rem,4.1vw,3.6rem)}
 .stage{position:relative;height:clamp(240px,32vh,340px);margin-top:28px;width:calc(100% - clamp(280px,26vw,340px) - 48px)}
 .stage .hud{position:absolute;left:0;bottom:0;margin:0}
 .hero-act{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(12px);animation:wd 900ms var(--ease-out) var(--d,0ms) forwards}
+.wd{display:inline-block;padding-bottom:.2em;margin-bottom:-.2em;opacity:0;filter:blur(10px);transform:translateY(12px);animation:wd 900ms var(--ease-out) var(--d,0ms) forwards}
 .fade{opacity:0;transform:translateY(8px);animation:wd 700ms var(--ease-out) var(--d,0ms) forwards}
 @keyframes wd{to{opacity:1;filter:blur(0);transform:none}}
 .hpanel{position:absolute;z-index:2;right:20px;bottom:64px;width:clamp(280px,26vw,340px);display:flex;flex-direction:column;padding:20px;background:var(--hud);border:1px solid var(--line);border-radius:var(--r-l)}
@@ -147,16 +147,15 @@ html[lang="el"] .hero .h1{font-size:clamp(1.9rem,4.1vw,3.6rem)}
 .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .scard{position:relative;display:flex;flex-direction:column;gap:16px;min-height:260px;padding:28px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-l);text-decoration:none;color:inherit;transition:background-color .3s ease,border-color .3s ease}
 .scard .sn{font:500 13px var(--mono);letter-spacing:.08em;color:var(--pink-ink)}
-.scard .smark{position:absolute;top:28px;right:28px;width:48px;height:16px}
-.scard .h3{margin-top:auto}
+.scard .h3{margin-top:12px}
 .scard p{color:var(--mute);font-size:17px;max-width:36ch}
-.scard .smore{font:600 15px var(--font);color:var(--ink);display:flex;gap:8px;align-items:center;opacity:.75;transition:opacity .3s ease}
+.scard .smore{margin-top:auto;font:600 15px var(--font);color:var(--ink);display:flex;gap:8px;align-items:center;opacity:.75;transition:opacity .3s ease}
 .scard .smore i{font-style:normal;transition:transform .3s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.scard:hover{background:var(--bg3);border-color:var(--line2)}.scard:hover .smore{opacity:1}.scard:hover .smore i{transform:translateX(4px)}}
 
 /* reveal on scroll */
 .js .rv{clip-path:inset(0 0 100% 0 round var(--r-l));transition:clip-path 900ms var(--ease-io)}
-.js .rv.on{clip-path:inset(0 0 0 0 round var(--r-l))}
+.js .rv.on{clip-path:inset(-10px round var(--r-l))}
 .js .proof .rv{clip-path:inset(0 0 100% 0)}.js .proof .rv.on{clip-path:inset(0)}
 
 /* work strip */
@@ -286,7 +285,6 @@ form.cf{display:grid;gap:16px;align-content:start;background:var(--bg2);border:1
   .pin{font-size:15px}
   .sgrid{grid-template-columns:1fr;gap:10px}
   .scard{min-height:0;padding:20px;gap:10px}
-  .scard .smark{top:20px;right:20px;width:36px}
   .scard .h3{margin-top:8px}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)));padding-bottom:8px}
   .strip .wcard{flex:0 0 46%;scroll-snap-align:start}
