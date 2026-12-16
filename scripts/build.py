@@ -247,7 +247,7 @@ def steps(L):
 def page_index(L, pre):
     t = T[L]; h = t["hero"]
     more = "Δείτε" if L=="el" else "More on"
-    rows = "".join(f'<a class="scard rv" href="services.html#s{i+1}" aria-label="{more} {a}"><span class="sn">0{i+1}</span><svg class="smark" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12 L14 4 L26 10 L40 3" fill="none" stroke="url(#sg)" stroke-width="1.5"/><rect x="0" y="10" width="4" height="4" fill="#0593C6"/><rect x="38" y="1" width="4" height="4" fill="#D83995"/></svg><h3 class="h3">{a}</h3><p>{b}</p><span class="smore">{more} <i aria-hidden="true">→</i></span></a>' for i,(a,b) in enumerate(t["svcs"]))
+    rows = "".join(f'<a class="scard rv" href="services.html#s{i+1}" aria-label="{more} {a}"><span class="sn">0{i+1}</span><h3 class="h3">{a}</h3><p>{b}</p><span class="smore">{more} <i aria-hidden="true">→</i></span></a>' for i,(a,b) in enumerate(t["svcs"]))
     k = 0; lines = []
     for txt, acc in h["h1"]:
         ws = []
