@@ -155,7 +155,7 @@ html[lang="el"] .hero .h1{font-size:clamp(1.9rem,4.1vw,3.6rem)}
 
 /* reveal on scroll */
 .js .rv{clip-path:inset(0 0 100% 0 round var(--r-l));transition:clip-path 900ms var(--ease-io)}
-.js .rv.on{clip-path:inset(0 0 0 0 round var(--r-l))}
+.js .rv.on{clip-path:inset(-10px round var(--r-l))}
 .js .proof .rv{clip-path:inset(0 0 100% 0)}.js .proof .rv.on{clip-path:inset(0)}
 
 /* work strip */
