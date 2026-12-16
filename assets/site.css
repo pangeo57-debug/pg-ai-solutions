@@ -105,7 +105,7 @@ html[lang="el"] .hero .h1{font-size:clamp(1.9rem,4.1vw,3.6rem)}
 .stage{position:relative;height:clamp(240px,32vh,340px);margin-top:28px;width:calc(100% - clamp(280px,26vw,340px) - 48px)}
 .stage .hud{position:absolute;left:0;bottom:0;margin:0}
 .hero-act{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(12px);animation:wd 900ms var(--ease-out) var(--d,0ms) forwards}
+.wd{display:inline-block;padding-bottom:.2em;margin-bottom:-.2em;opacity:0;filter:blur(10px);transform:translateY(12px);animation:wd 900ms var(--ease-out) var(--d,0ms) forwards}
 .fade{opacity:0;transform:translateY(8px);animation:wd 700ms var(--ease-out) var(--d,0ms) forwards}
 @keyframes wd{to{opacity:1;filter:blur(0);transform:none}}
 .hpanel{position:absolute;z-index:2;right:20px;bottom:64px;width:clamp(280px,26vw,340px);display:flex;flex-direction:column;padding:20px;background:var(--hud);border:1px solid var(--line);border-radius:var(--r-l)}
