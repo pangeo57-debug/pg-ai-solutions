@@ -9,14 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist"
 ZIP = OUT / "pg-ai-solutions-client-handover.zip"
 
-INCLUDE_DIRS = ("assets", "demo", "el", "logo", "scripts/content", "scripts/samples")
+INCLUDE_DIRS = ("assets", "el", "logo", "scripts/content")
 INCLUDE_FILES = (
     "404.html", "_headers", "index.html", "privacy.html", "robots.txt",
-    "samples.html", "services.html", "sitemap.xml", "studio.html", "terms.html", "work.html",
-    "guides.html", "guide-compare-quotes.html", "guide-old-website.html", "guide-what-to-prepare.html", "guide-catalogue-or-eshop.html",
+    "services.html", "sitemap.xml", "studio.html", "terms.html", "work.html",
     "README.md", "HANDOVER.md",
 )
-INCLUDE_SCRIPTS = ("build.py", "samples.py", "guides.py", "set-domain.sh", "validate_seo.py", "package_handover.py")
+INCLUDE_SCRIPTS = ("build.py", "set-domain.sh", "validate_seo.py", "package_handover.py")
 
 
 def run(*args):

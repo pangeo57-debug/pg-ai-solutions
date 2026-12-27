@@ -29,20 +29,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/services.html"/>
   </url>
   <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/samples.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/samples.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/samples.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/samples.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/samples.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/samples.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/samples.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/samples.html"/>
-  </url>
-  <url>
     <loc>https://pangeo57-debug.github.io/pg-ai-solutions/work.html</loc>
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/work.html"/>
@@ -69,76 +55,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/studio.html"/>
     <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/studio.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/studio.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/guides.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guides.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guides.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guides.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/guides.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guides.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guides.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guides.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/guide-compare-quotes.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-compare-quotes.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-compare-quotes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-compare-quotes.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-compare-quotes.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-compare-quotes.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-compare-quotes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-compare-quotes.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/guide-old-website.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-old-website.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-old-website.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-old-website.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-old-website.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-old-website.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-old-website.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-old-website.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/guide-what-to-prepare.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-what-to-prepare.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-what-to-prepare.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-what-to-prepare.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-what-to-prepare.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-what-to-prepare.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-what-to-prepare.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-what-to-prepare.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/guide-catalogue-or-eshop.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-catalogue-or-eshop.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-catalogue-or-eshop.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-catalogue-or-eshop.html"/>
-  </url>
-  <url>
-    <loc>https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-catalogue-or-eshop.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-catalogue-or-eshop.html"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://pangeo57-debug.github.io/pg-ai-solutions/el/guide-catalogue-or-eshop.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pangeo57-debug.github.io/pg-ai-solutions/guide-catalogue-or-eshop.html"/>
   </url>
   <url>
     <loc>https://pangeo57-debug.github.io/pg-ai-solutions/privacy.html</loc>

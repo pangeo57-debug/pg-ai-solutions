@@ -70,16 +70,9 @@
     inp.forEach(function(i){i.addEventListener('input',up);});});
 
   /* ---- buttons that start the message for the visitor ---- */
-  var start=function(text){var m=document.getElementById('f-msg');if(!m)return;
-    if(!m.value||m.value===m._start)m.value=m._start=text;
-    else if(m.value.indexOf(text.trim())<0)m.value=text.trim()+'\n\n'+m.value; // keep what the visitor has written
-    return m;};
-  document.querySelectorAll('[data-msg]').forEach(function(b){b.addEventListener('click',function(){
-    if(b.closest('.starters')){var t=document.getElementById('f-msg');if(t&&t.value&&t.value!==t._start){t.focus();return;}}
-    var m=start(b.getAttribute('data-msg'));if(m&&b.tagName==='BUTTON'){m.focus();m.setSelectionRange(m.value.length,m.value.length);}});});
-  /* a sample site sends its visitor back here: samples.html?like=barber#contact */
-  var like=/[?&]like=([a-z]+)/.exec(location.search),card=like&&document.querySelector('[data-like="'+like[1]+'"]');
-  if(card)start(card.getAttribute('data-msg'));
+  document.querySelectorAll('[data-msg]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('f-msg');if(!m)return;
+    if(!m.value||m.value===m._start){m.value=m._start=b.getAttribute('data-msg');}
+    if(b.tagName==='BUTTON'){m.focus();m.setSelectionRange(m.value.length,m.value.length);}});});
 
   /* ---- contact form: AJAX with plain-POST fallback ---- */
   var f=document.querySelector('form.cf');

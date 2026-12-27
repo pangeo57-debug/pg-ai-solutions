@@ -1,13 +1,13 @@
 # PG AI Solutions — Οδηγός παράδοσης
 
 ## Τι περιέχει
-- Πολυσέλιδο site: `index`, `services`, `samples`, `work`, `studio`, `guides` και τέσσερις οδηγοί (EN στη ρίζα, ΕΛ στο `el/`), δείγματα φανταστικών επιχειρήσεων στο `demo/` και `el/demo/`, `privacy.html`, `el/privacy.html`, `404.html`
+- Πολυσέλιδο site: `index`, `services`, `work`, `studio` (EN στη ρίζα, ΕΛ στο `el/`), `privacy.html`, `el/privacy.html`, `404.html`
 - Κοινά αρχεία: `assets/site.css`, `assets/site.js`, `logo/pg-mark.svg` (έμβλημα PG), `logo/pg-icon.svg` (favicon)
 - `robots.txt`, `sitemap.xml`, `assets/` (γραμματοσειρές OFL, εικόνες έργων και κοινοποίησης)
 - Από προεπιλογή δεν φορτώνεται τίποτα από τρίτους στη φόρτωση σελίδας (χωρίς cookies/analytics). Η αποστολή φόρμας πηγαίνει στο Formspree.
 
 ## Αλλαγή κειμένων
-Τα κείμενα (και στις δύο γλώσσες) και τα έργα είναι στο `scripts/build.py`, τα δείγματα στο `scripts/samples.py` και `scripts/samples/`, οι οδηγοί στο `scripts/guides.py`. Αλλάζεις εκεί και τρέχεις `python3 scripts/build.py`· ξαναγράφει όλες τις σελίδες και το `sitemap.xml`. Μην αλλάζεις τα .html με το χέρι.
+Όλα τα κείμενα (και στις δύο γλώσσες) και τα έργα είναι στο `scripts/build.py`. Αλλάζεις εκεί και τρέχεις `python3 scripts/build.py`· ξαναγράφει όλες τις σελίδες και το `sitemap.xml`. Μην αλλάζεις τα .html με το χέρι.
 
 ## Domain (ΠΡΟΣΟΧΗ: τα robots/sitemap δουλεύουν σωστά μόνο σε domain root)
 1. Αγορά domain (π.χ. .gr). 2. `scripts/set-domain.sh https://www.to-domain.gr` 3. Αρχείο `CNAME` με το domain στη ρίζα και ρύθμιση DNS όπως ζητά το hosting.

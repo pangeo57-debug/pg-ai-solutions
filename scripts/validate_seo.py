@@ -10,11 +10,12 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://pangeo57-debug.github.io/pg-ai-solutions"
-NAMES = ["", "services.html", "samples.html", "work.html", "studio.html", "guides.html",
-         "guide-compare-quotes.html", "guide-old-website.html", "guide-what-to-prepare.html", "guide-catalogue-or-eshop.html",
-         "privacy.html", "terms.html"]
-PAGES = NAMES + ["el/" + n for n in NAMES]
-DEMOS = [pre + "demo/" + n + ".html" for pre in ("", "el/") for n in ("taverna", "barber", "rooms", "plumber", "physio", "oil", "menu")]
+PAGES = [
+    "", "services.html", "work.html", "studio.html",
+    "privacy.html", "terms.html", "el/",
+    "el/services.html", "el/work.html", "el/studio.html",
+    "el/privacy.html", "el/terms.html",
+]
 
 
 class AuditParser(HTMLParser):
@@ -130,17 +131,7 @@ for page in PAGES:
         if attrs.get("alt") is None:
             errors.append(f"{page}: img missing alt attribute: {attrs.get('src')}")
 
-    ids = set(re.findall(r'\bid="([^"]+)"', path.read_text(encoding="utf-8")))
     for href in parser.links:
-        if "#" in href and not href.startswith(("http://", "https://", "#")):
-            other, frag = href.split("#", 1)
-            other = other.split("?", 1)[0]
-            target = (path.parent / other).resolve() if other else path
-            target = target / "index.html" if target.is_dir() else target
-            if frag and target.exists() and f'id="{frag}"' not in target.read_text(encoding="utf-8"):
-                errors.append(f"{page}: no such place {href}")
-        if href.startswith("#") and len(href) > 1 and href[1:] not in ids:
-            errors.append(f"{page}: no such place {href}")
         if href.startswith(("http://", "https://", "tel:", "mailto:", "#")):
             continue
         clean = href.split("#", 1)[0].split("?", 1)[0]
@@ -150,27 +141,7 @@ for page in PAGES:
         if not target.exists():
             errors.append(f"{page}: broken internal link {href}")
 
-# Made-up businesses: never in search, always labelled, no real phone link, nothing loaded from other sites.
-for page in DEMOS:
-    path = ROOT / page
-    if not path.exists():
-        errors.append(f"{page}: missing generated file")
-        continue
-    raw = path.read_text(encoding="utf-8")
-    if '<meta name="robots" content="noindex">' not in raw:
-        errors.append(f"{page}: a made-up business must be noindex")
-    if ("Η επιχείρηση είναι φανταστική" if page.startswith("el/") else "The business is made up") not in raw:
-        errors.append(f"{page}: missing the label that the business is made up")
-    if "tel:" in raw or re.search(r"(?:src|href)=[\"']https?:|url\(https?:|@import", raw):
-        errors.append(f"{page}: phone link or file from another site")
-    for href in re.findall(r"url\(([^)#]+)\)|(?:src|href)=\"([^\"#]+)\"", raw):
-        clean = (href[0] or href[1]).split("?", 1)[0]
-        if clean and not (path.parent / clean).resolve().exists():
-            errors.append(f"{page}: broken link {clean}")
-
 sitemap = ROOT / "sitemap.xml"
-if sitemap.exists() and "/demo/" in sitemap.read_text(encoding="utf-8"):
-    errors.append("sitemap: lists a made-up business")
 if not sitemap.exists():
     errors.append("missing sitemap.xml")
 else:
