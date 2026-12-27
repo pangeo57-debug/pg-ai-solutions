@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Χτίζει τις σελίδες του site (EN στη ρίζα, EL στο /el/) από ένα κοινό template.
 Χρήση: python3 scripts/build.py   — αλλάζεις κείμενα εδώ, όχι στα .html."""
-import json, os, html, re, datetime
+import json, os, html, re, datetime, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import samples, guides
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://pangeo57-debug.github.io/pg-ai-solutions"
-V = "30"
+V = "31"
 GA4_ID = os.environ.get("PG_GA4_ID") or os.environ.get("GA4_MEASUREMENT_ID") or ""
 TURNSTILE_SITE_KEY = os.environ.get("PG_TURNSTILE_SITE_KEY") or ""
 TODAY = datetime.date.today().isoformat()
 LOGO = open(os.path.join(ROOT, "logo/pg-mark.svg"), encoding="utf-8").read().replace(' role="img" aria-label="PG"', ' aria-hidden="true"').replace('id="pgr"', 'id="pgr-h"').replace("url(#pgr)", "url(#pgr-h)")
-PAGES = ["index", "services", "work", "studio"]
+PAGES = ["index", "services", "samples", "work", "studio"]  # μενού
+GUIDES = ["guides"] + guides.ORDER
+LEGAL = ["privacy", "terms"]
 
 PROJECTS = [
  dict(id="routepal", img="routepal", size=(640,1081), live="https://pangeo57-debug.github.io/routiq/routiq.html",
@@ -38,9 +42,9 @@ PROJECTS = [
 T = {
  "en": dict(
   lang="en", locale="en_GB", theme="Switch light / dark theme", other="el", other_label="ΕΛ",
-  nav=dict(index="Home", services="Services", work="Work", studio="Studio", contact="Contact"),
-  titles=dict(index="Websites, AI Agents & SEO in Patras | PG AI Solutions", services="Web Design, AI Agents, SEO & Apps | PG AI Solutions", work="Our Work: Websites & Apps | PG AI Solutions", studio="Web Studio in Patras, Greece | PG AI Solutions", privacy="Privacy Policy | PG AI Solutions", terms="Terms of Use | PG AI Solutions"),
-  descs=dict(index="Websites, AI agents, SEO and apps for small businesses in Patras and across Greece. Tell us what you need and we reply within one working day.", services="Websites and e-shops, AI agents for messages and bookings, SEO and custom apps, from one studio in Patras. You get a written proposal first.", work="What PG AI Solutions has built: RoutePal for appointments and routes, Cash Flow for income and expenses, and the MathDecoded tutoring site.", studio="PG AI Solutions is a small studio in Patras, Greece. See how we work, from the first call to the finished website, AI agent or app.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website in Patras: content, accuracy of information, links to other sites and governing law."),
+  nav=dict(index="Home", services="Services", samples="Samples", work="Work", studio="Studio", contact="Contact"),
+  titles=dict(index="Websites, AI Agents & SEO in Patras | PG AI Solutions", services="Web Design, AI Agents, SEO & Apps | PG AI Solutions", samples="Sample Websites for Small Businesses | PG AI Solutions", work="Our Work: Websites & Apps | PG AI Solutions", studio="Web Studio in Patras, Greece | PG AI Solutions", privacy="Privacy Policy | PG AI Solutions", terms="Terms of Use | PG AI Solutions"),
+  descs=dict(index="Websites, AI agents, SEO and apps for small businesses in Patras and across Greece. Tell us what you need and we reply within one working day.", services="Websites and e-shops, AI agents for messages and bookings, SEO and custom apps, from one studio in Patras. You get a written proposal first.", samples="Six sample websites you can open: taverna, barber, rooms, plumber, physiotherapist and online shop. Try the bookings, the cart and the QR menu.", work="What PG AI Solutions has built: RoutePal for appointments and routes, Cash Flow for income and expenses, and the MathDecoded tutoring site.", studio="PG AI Solutions is a small studio in Patras, Greece. See how we work, from the first call to the finished website, AI agent or app.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website in Patras: content, accuracy of information, links to other sites and governing law."),
   crumb="Home", skip="Skip to content",
   og_alt="PG AI Solutions: websites, AI agents, SEO and apps from Patras, Greece",
   hero=dict(h1=[("Websites, AI agents and SEO",0),("for small businesses in Patras.",1)], sub="This map finds the shortest way through every stop. We wrote it, and we can write something for your business too.", cta="Tell us what you need", link="See our work",
@@ -64,6 +68,13 @@ T = {
    ("AI agents","Programs that take repeated work off your hands, inside limits you set.",["Answer customers on the channels you already use","Book, move and cancel appointments","Enter orders and requests where you keep them","Pass anything unclear to you","You can read every conversation"],"Ask for an AI agent","I would like an AI agent to "),
    ("SEO","Technical and local SEO, so customers find you on Google.",["A check of your site and the fixes it needs","Titles and descriptions people click","Your Google Business Profile","A monthly report in plain words"],"Ask for an SEO check","I would like an SEO check for the site "),
    ("Apps","Web apps for work that no ready-made program fits.",["Routes and weekly schedules","Bookings and customer lists","Pages that show the day's numbers","Works on phone and computer"],"Ask for an app","I need an app that ")],
+  see_samples="See samples",
+  plan=dict(h="Put your request together", p="Choose what you want. You end up with a list for us, or for anyone else you ask.",
+   kind=["What you want",[["new","A new site",""],["redo","A new version of an old site","The address of the old site, and who has its passwords"],["shop","An online shop","A table with products, prices, photos and stock"]]],
+   pages=["How many pages",["1 page","2 to 5 pages","6 to 10 pages","More than 10 pages","Number of pages: not sure"]],
+   does=["What it should have",[["book","Bookings or appointments","Your services, how long each takes, and your hours"],["pay","Card payments","An account with a payment provider, in your name"],["menu","A menu or catalogue with a QR code","The menu with its prices"],["lang","A second language","Which language, and whether you have a translation"],["edit","Texts and prices we can change ourselves","Who will make the changes"],["agent","An AI agent that answers messages","Ten customer messages, without names"],["seo","SEO","Access to your Google Business Profile, if you have one"]]],
+   have=["What you already have",[["domain","A domain","A name for the domain. It is registered in your name."],["text","Texts","What you do, for whom, your hours and phone number"],["photo","Photos","Ten to fifteen photos"],["logo","A logo",""]]],
+   out="Your request", need="What we will ask you for", want="I want", does_l="It should have", have_l="I already have", biz="My business is ", use="Put it in the message", copy="Copy", copied="Copied", nocopy="Could not copy. Select the text and copy it."),
   faq_head="Questions we get",
   faq=[("How much does a website or an app cost?","It depends on what it includes. After a first call you get a written proposal with the price and the time."),
        ("How quickly do you reply?","Within one working day."),
@@ -88,9 +99,9 @@ T = {
  ),
  "el": dict(
   lang="el", locale="el_GR", theme="Εναλλαγή ανοιχτού / σκούρου θέματος", other="en", other_label="EN",
-  nav=dict(index="Αρχική", services="Υπηρεσίες", work="Έργα", studio="Studio", contact="Επικοινωνία"),
-  titles=dict(index="Κατασκευή Ιστοσελίδων, SEO & AI Πάτρα | PG AI Solutions", services="Ιστοσελίδες, AI Agents, SEO & Εφαρμογές | PG AI Solutions", work="Έργα: Εφαρμογές & Ιστοσελίδες | PG AI Solutions", studio="Studio Ιστοσελίδων στην Πάτρα | PG AI Solutions", privacy="Πολιτική Απορρήτου | PG AI Solutions", terms="Όροι Χρήσης | PG AI Solutions"),
-  descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Απαντάμε σε μία εργάσιμη.", services="Κατασκευή ιστοσελίδων και e-shop, AI agents για μηνύματα και ραντεβού, SEO και εφαρμογές από ένα studio στην Πάτρα. Πρώτα γραπτή πρόταση.", work="Τι έχει φτιάξει η PG AI Solutions: το RoutePal για ραντεβού και διαδρομές, το Cash Flow για έσοδα και έξοδα και το site του MathDecoded.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Δείτε πώς δουλεύουμε, από την πρώτη κουβέντα μέχρι την έτοιμη ιστοσελίδα ή εφαρμογή.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions στην Πάτρα: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλα site και εφαρμοστέο δίκαιο."),
+  nav=dict(index="Αρχική", services="Υπηρεσίες", samples="Δείγματα", work="Έργα", studio="Studio", contact="Επικοινωνία"),
+  titles=dict(index="Κατασκευή Ιστοσελίδων, SEO & AI Πάτρα | PG AI Solutions", services="Ιστοσελίδες, AI Agents, SEO & Εφαρμογές | PG AI Solutions", samples="Δείγματα Ιστοσελίδων ανά Επάγγελμα | PG AI Solutions", work="Έργα: Εφαρμογές & Ιστοσελίδες | PG AI Solutions", studio="Studio Ιστοσελίδων στην Πάτρα | PG AI Solutions", privacy="Πολιτική Απορρήτου | PG AI Solutions", terms="Όροι Χρήσης | PG AI Solutions"),
+  descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Απαντάμε σε μία εργάσιμη.", services="Κατασκευή ιστοσελίδων και e-shop, AI agents για μηνύματα και ραντεβού, SEO και εφαρμογές από ένα studio στην Πάτρα. Πρώτα γραπτή πρόταση.", samples="Έξι δείγματα ιστοσελίδων που ανοίγουν: ταβέρνα, κουρείο, δωμάτια, υδραυλικός, φυσικοθεραπεία και e-shop. Δοκιμάστε κρατήσεις, καλάθι και μενού QR.", work="Τι έχει φτιάξει η PG AI Solutions: το RoutePal για ραντεβού και διαδρομές, το Cash Flow για έσοδα και έξοδα και το site του MathDecoded.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Δείτε πώς δουλεύουμε, από την πρώτη κουβέντα μέχρι την έτοιμη ιστοσελίδα ή εφαρμογή.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions στην Πάτρα: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλα site και εφαρμοστέο δίκαιο."),
   crumb="Αρχική", skip="Μετάβαση στο περιεχόμενο",
   og_alt="PG AI Solutions: ιστοσελίδες, AI agents, SEO και εφαρμογές από την Πάτρα",
   hero=dict(h1=[("Ιστοσελίδες, AI agents και SEO",0),("για μικρές επιχειρήσεις στην Πάτρα.",1)], sub="Ο χάρτης βρίσκει τον πιο σύντομο δρόμο για όλες τις στάσεις. Τον φτιάξαμε εμείς, και μπορούμε να φτιάξουμε κάτι και για τη δική σας δουλειά.", cta="Πείτε μας τι χρειάζεστε", link="Δείτε τα έργα μας",
@@ -114,6 +125,13 @@ T = {
    ("AI agents","Προγράμματα που αναλαμβάνουν τη δουλειά που επαναλαμβάνεται, μέσα στα όρια που βάζετε εσείς.",["Απαντούν στους πελάτες εκεί που σας γράφουν ήδη","Κλείνουν, αλλάζουν και ακυρώνουν ραντεβού","Περνούν παραγγελίες και αιτήματα εκεί που τα κρατάτε","Δίνουν σε εσάς ό,τι δεν είναι ξεκάθαρο","Μπορείτε να διαβάσετε κάθε συνομιλία"],"Ζητήστε AI agent","Θα ήθελα έναν AI agent που να "),
    ("SEO","Τεχνικό και τοπικό SEO, για να σας βρίσκουν οι πελάτες στο Google.",["Έλεγχος του site σας και οι διορθώσεις που χρειάζεται","Τίτλοι και περιγραφές που φέρνουν κλικ","Το προφίλ σας στο Google Business","Μηνιαία αναφορά με απλά λόγια"],"Ζητήστε έλεγχο SEO","Θα ήθελα έλεγχο SEO για το site "),
    ("Εφαρμογές","Web εφαρμογές για δουλειές που δεν τις καλύπτει κανένα έτοιμο πρόγραμμα.",["Δρομολόγια και εβδομαδιαίο πρόγραμμα","Κρατήσεις και πελατολόγιο","Σελίδες που δείχνουν τα νούμερα της ημέρας","Δουλεύουν σε κινητό και υπολογιστή"],"Ζητήστε εφαρμογή","Χρειάζομαι εφαρμογή που να ")],
+  see_samples="Δείτε δείγματα",
+  plan=dict(h="Φτιάξτε το αίτημά σας", p="Διαλέξτε ό,τι θέλετε. Στο τέλος έχετε μια λίστα για εμάς, ή για όποιον άλλον ρωτήσετε.",
+   kind=["Τι θέλετε",[["new","Καινούριο site",""],["redo","Ανανέωση παλιού site","Τη διεύθυνση του παλιού site, και ποιος έχει τους κωδικούς"],["shop","E-shop","Πίνακα με προϊόντα, τιμές, φωτογραφίες και απόθεμα"]]],
+   pages=["Πόσες σελίδες",["1 σελίδα","2 με 5 σελίδες","6 με 10 σελίδες","Πάνω από 10 σελίδες","Σελίδες: δεν ξέρω ακόμα"]],
+   does=["Τι να κάνει",[["book","Κρατήσεις ή ραντεβού","Υπηρεσίες με τη διάρκειά τους, και το ωράριο"],["pay","Πληρωμές με κάρτα","Λογαριασμό σε πάροχο πληρωμών, στο όνομά σας"],["menu","Μενού ή κατάλογος με QR","Τον κατάλογο με τις τιμές"],["lang","Δεύτερη γλώσσα","Ποια γλώσσα, και αν έχετε μετάφραση"],["edit","Να αλλάζουμε μόνοι μας κείμενα και τιμές","Ποιος θα κάνει τις αλλαγές"],["agent","AI agent που απαντά σε μηνύματα","Δέκα μηνύματα πελατών, χωρίς ονόματα"],["seo","SEO","Πρόσβαση στο Google Business Profile, αν υπάρχει"]]],
+   have=["Τι έχετε ήδη",[["domain","Domain","Ένα όνομα για το domain. Κλείνεται στο όνομά σας."],["text","Κείμενα","Τι κάνετε, για ποιον, ωράριο και τηλέφωνο"],["photo","Φωτογραφίες","Δέκα με δεκαπέντε φωτογραφίες"],["logo","Λογότυπο",""]]],
+   out="Το αίτημά σας", need="Τι θα σας ζητήσουμε", want="Θέλω", does_l="Να έχει", have_l="Έχω ήδη", biz="Η επιχείρησή μου είναι ", use="Βάλτε το στο μήνυμα", copy="Αντιγραφή", copied="Αντιγράφηκε", nocopy="Δεν αντιγράφηκε. Επιλέξτε το κείμενο και αντιγράψτε το."),
   faq_head="Τι μας ρωτάνε",
   faq=[("Πόσο κοστίζει μια ιστοσελίδα ή εφαρμογή;","Εξαρτάται από το τι περιλαμβάνει. Μετά την πρώτη κουβέντα παίρνετε γραπτή πρόταση με την τιμή και τον χρόνο."),
        ("Σε πόσο χρόνο απαντάτε;","Μέσα σε μία εργάσιμη."),
@@ -138,6 +156,16 @@ T = {
  ),
 }
 
+for _L in ("en", "el"):
+    _g = guides.T[_L]; T[_L]["guides"] = _g["nav"]; T[_L]["titles"]["guides"] = _g["title"]; T[_L]["descs"]["guides"] = _g["desc"]
+    for _k, _d in _g["g"].items(): T[_L][_k] = _d["name"]; T[_L]["titles"][_k] = _d["title"]; T[_L]["descs"][_k] = _d["desc"]
+
+def crumbs(L, p):
+    """(όνομα, σελίδα) από την αρχική ως τη σελίδα."""
+    out = [(T[L]["crumb"], "index")]
+    if p in guides.ORDER: out.append((T[L]["guides"], "guides"))
+    return out + [(T[L]["nav"].get(p) or T[L][p], p)]
+
 def fn(p): return "./" if p == "index" else f"{p}.html"
 def url(lang, p):
     pre = BASE + ("/el/" if lang == "el" else "/")
@@ -158,7 +186,10 @@ def schema(L, p):
          {"@type":"WebSite","@id":site,"url":BASE+"/","name":"PG AI Solutions","publisher":{"@id":org},"inLanguage":["en","el"]},
          {"@type":"WebPage","@id":page+"#page","url":page,"name":t["titles"][p],"description":t["descs"][p],"inLanguage":t["lang"],"isPartOf":{"@id":site},"about":{"@id":org}}]
     if p != "index":
-        g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":t["crumb"],"item":url(L,"index")},{"@type":"ListItem","position":2,"name":t["nav"].get(p) or t[p],"item":page}]})
+        g.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":url(L,k)} for i,(n,k) in enumerate(crumbs(L,p))]})
+    if p in guides.ORDER:
+        d = guides.T[L]["g"][p]
+        g.append({"@type":"Article","headline":d["h1"],"description":d["desc"],"inLanguage":t["lang"],"datePublished":guides.DATE,"dateModified":guides.DATE,"author":{"@id":org},"publisher":{"@id":org},"mainEntityOfPage":{"@id":page+"#page"},"image":BASE+"/assets/og-image.png"})
     if p == "services":
         for i,(a,b,*_) in enumerate(t["svc_detail"]):
             g.append({"@type":"Service","@id":page+f"#s{i+1}","name":a,"description":b,"serviceType":a,"provider":{"@id":org},"areaServed":{"@type":"Country","name":"Greece" if L=="en" else "Ελλάδα"},"url":page+f"#s{i+1}"})
@@ -219,16 +250,17 @@ def header(L, p, pre):
     t = T[L]; n = t["nav"]
     other_pre = "../" if L == "el" else "el/"
     other = other_pre + ("" if p == "index" else f"{p}.html")
-    links = "".join(f'<a href="{fn(k)}"{" aria-current=\"page\"" if k==p else ""}{" class=\"hide-s\"" if k=="index" else ""}>{n[k]}</a>' for k in PAGES)
+    links = "".join(f'<a href="{fn(k)}"{" aria-current=\"page\"" if k==p else ""}{" class=\"hide-s\"" if k in ("index","studio") else ""}>{n[k]}</a>' for k in PAGES)
     return f'''<header class="hd"><div class="wrap">
 <a class="logo" href="./" aria-label="PG AI Solutions">{LOGO}<span><b>PG AI</b> Solutions</span></a>
-<nav class="nav" aria-label="Main">{links}<a href="{"./" if p in ("privacy","terms") else ""}#contact" class="hide-s">{n["contact"]}</a><button class="theme" type="button" aria-label="{t["theme"]}" title="{t["theme"]}"><span aria-hidden="true"></span></button><a class="lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a></nav>
+<nav class="nav" aria-label="Main">{links}<a href="{"./" if p in LEGAL else ""}#contact" class="hide-s">{n["contact"]}</a><button class="theme" type="button" aria-label="{t["theme"]}" title="{t["theme"]}"><span aria-hidden="true"></span></button><a class="lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a></nav>
 </div></header>
 '''
 
 def intro(h, L, p):
     title, lead = h
-    crumb = f'<nav class="breadcrumb" aria-label="{"Breadcrumb" if L == "en" else "Διαδρομή"}"><ol><li><a href="{url(L, "index")}">{T[L]["crumb"]}</a></li><li aria-current="page">{T[L]["nav"].get(p) or T[L][p]}</li></ol></nav>'
+    cr = crumbs(L, p)
+    crumb = f'<nav class="breadcrumb" aria-label="{"Breadcrumb" if L == "en" else "Διαδρομή"}"><ol>' + "".join(f'<li><a href="{url(L, k)}">{n}</a></li>' for n,k in cr[:-1]) + f'<li aria-current="page">{cr[-1][0]}</li></ol></nav>'
     return f'<section class="intro"><div class="map still" aria-hidden="true"><canvas></canvas></div><div class="wrap">{crumb}<h1 class="h1">{title}</h1><p class="lead">{lead}</p></div></section>'
 
 def shot(pre, img, w, h, alt, eager=False):
@@ -269,7 +301,63 @@ def page_index(L, pre):
 <div class="map live" role="group" aria-label="{h["aria"]}"><canvas></canvas><div class="mapbar"><span>{h["hint"]}</span><button type="button" data-again>{h["again"]}</button></div></div>
 <div class="hero-sub"><p class="lead">{h["sub"]}</p><div class="hero-act"><a class="btn" href="#contact">{h["cta"]} <i aria-hidden="true">→</i></a><a class="txtlink" href="work.html">{h["link"]}</a></div></div></div></section>
 <section class="offers" aria-labelledby="svc-h"><div class="wrap"><h2 class="vh" id="svc-h">{t["svc_head"]}</h2>{rows}</div></section>
-'''
+{home_samples(L, pre)}'''
+
+def js(x): return html.escape(json.dumps(x, ensure_ascii=False), quote=True)
+
+def dshot(pre, name, w, h, alt=""):
+    return f'<img src="{pre}assets/demo/{name}.webp?v={V}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async">'
+
+def home_samples(L, pre):
+    s = samples.T[L]; h, p, a = s["home"]
+    items = "".join(f'<li><a href="{"demo/"}{i}.html">{dshot(pre, f"{i}-{L}", 1280, 800)}<span>{s["names"][i][0]}</span></a></li>' for i in samples.IDS)
+    return f'<section class="sec alt" aria-labelledby="smp-h"><div class="wrap"><h2 class="h2" id="smp-h">{h}</h2><p class="lead">{p}</p><ul class="hsmp">{items}</ul><a class="txtlink" href="samples.html">{a} <i aria-hidden="true">→</i></a></div></section>\n'
+
+def demo_book(L):
+    b = samples.T[L]["book"]
+    return f'<div class="demo d-book" data-b="{js(b)}"><div class="bk"><fieldset><legend>{b["service"]}</legend><div class="opts" data-g="service"></div></fieldset><fieldset><legend>{b["day"]}</legend><div class="opts" data-g="day"></div></fieldset><fieldset><legend>{b["time"]}</legend><div class="opts" data-g="time"></div></fieldset><p class="say" role="status"></p><div class="acts"><button class="btn" type="button" data-go>{b["go"]}</button><button class="txtlink" type="button" data-again hidden>{b["again"]}</button></div></div><div class="cal"><p class="dl">{b["yours"]}<b></b></p><ol></ol></div></div>'
+
+def demo_cart(L):
+    c = samples.T[L]["cart"]
+    return f'<div class="demo d-cart" data-c="{js(c)}" data-lang="{L}"><ul class="lines"></ul><fieldset><legend>{c["how"]}</legend><div class="opts"></div></fieldset><dl class="sum" aria-live="polite"></dl><p class="hint"></p></div>'
+
+def demo_menu(L):
+    m = samples.T[L]["menu"]
+    return f'<div class="demo d-menu" data-m="{js(m)}" data-lang="{L}"><div class="own"><p class="dl">{m["yours"]}</p><ul></ul></div><div class="see"><p class="dl">{m["sees"]}</p><div class="paper"><b class="h3">{m["title"]}</b><ul aria-live="polite"></ul></div><div class="qr"><a href="demo/menu.html" aria-label="{m["open"]}"><span role="img" aria-label="{m["qr"]}"></span></a><div><p>{m["scan"]}</p><a class="txtlink" href="demo/menu.html">{m["open"]}</a></div></div></div><p class="fnote">{m["note"]}</p></div>'
+
+def page_samples(L, pre):
+    s = samples.T[L]; ba = s["ba"]
+    cards = "".join(f'''<li id="{i}"><a class="sm" href="demo/{i}.html" tabindex="-1" aria-hidden="true">{dshot(pre, f"{i}-{L}", 1280, 800)}{dshot(pre, f"{i}-{L}-m", 624, 1248)}</a><h2 class="h3">{n}</h2><p>{d}</p><div class="hero-act"><a class="btn line" href="demo/{i}.html" aria-label="{s["open"]}: {n}">{s["open"]}</a><a class="txtlink" href="#contact" data-like="{i}" data-msg="{html.escape(s["msg"].replace("{n}", n), quote=True)}">{s["like"]}</a></div></li>''' for i,(n,d) in s["names"].items())
+    side = lambda n, alt: f'<picture><source media="(max-width:560px)" srcset="{pre}assets/demo/{n}-{L}-m.webp?v={V}" width="624" height="1248">{dshot(pre, f"{n}-{L}", 1280, 800, alt)}</picture>'
+    cmp_ = f'<figure class="cmp"><div class="cw">{side("plumber", ba["new"])}<div class="was">{side("old", ba["old"])}</div><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="{ba["aria"]}"></div><figcaption><span>{ba["before"]}</span><span>{ba["after"]}</span></figcaption></figure>'
+    demos = [("book", demo_book(L)), ("cart", demo_cart(L)), ("menu", demo_menu(L))]
+    rows = "".join(f'<article class="offer" id="{k}"><div class="ot"><h3 class="h3">{a}</h3><p>{b}</p></div>{d}</article>' for (k,d),(a,b) in zip(demos, s["rows"]))
+    return intro(s["intro"], L, "samples") + f'''<section class="sec"><div class="wrap"><ul class="smp">{cards}</ul></div></section>
+<section class="sec alt" id="before-after"><div class="wrap split"><div class="how"><h2 class="h2">{ba["h"]}</h2><p class="lead">{ba["p"]}</p><ul class="plist">{"".join(f"<li>{x}</li>" for x in ba["pts"])}</ul></div>{cmp_}</div></section>
+<section class="sec tries" id="try"><div class="wrap"><h2 class="h2">{s["demos_h"]}</h2><p class="lead">{s["demos_p"]}</p>{rows}</div></section>'''
+
+def guide_list(L, skip=None):
+    g = guides.T[L]["g"]
+    return '<ul class="glist">' + "".join(f'<li><a href="{k}.html">{g[k]["name"]} <i aria-hidden="true">→</i></a></li>' for k in guides.ORDER if k != skip) + "</ul>"
+
+def page_guides(L, pre):
+    g = guides.T[L]
+    items = "".join(f'<li><h2 class="h3"><a href="{k}.html">{g["g"][k]["name"]}</a></h2><p>{g["g"][k]["lead"]}</p></li>' for k in guides.ORDER)
+    return intro(g["intro"], L, "guides") + f'<section class="sec"><div class="wrap"><ul class="gidx">{items}</ul></div></section>'
+
+def page_guide(k):
+    def page(L, pre):
+        g = guides.T[L]; d = g["g"][k]
+        return intro((d["h1"], d["lead"]), L, k) + f'<section class="sec"><div class="wrap split gd"><article class="prose">{guides.body_html(d["body"])}</article><aside><h2 class="h3">{g["more"]}</h2>{guide_list(L, k)}</aside></div></section>'
+    return page
+
+def plan_sec(L):
+    p = T[L]["plan"]
+    radio = lambda n, opts, on: "".join(f'<label><input type="radio" name="{n}" value="{i}"{" checked" if i == on else ""}><span>{o}</span></label>' for i,o in enumerate(opts))
+    check = lambda n, opts: "".join(f'<label><input type="checkbox" name="{n}" value="{i}"><span>{o[1]}</span></label>' for i,o in enumerate(opts))
+    return f'''<section class="sec alt" id="plan"><div class="wrap split pl"><div class="how"><h2 class="h2">{p["h"]}</h2><p class="lead">{p["p"]}</p></div>
+<form class="plan" data-p="{js(p)}" autocomplete="off"><div class="pick"><fieldset><legend>{p["kind"][0]}</legend><div class="opts">{radio("p-kind", [o[1] for o in p["kind"][1]], 0)}</div></fieldset><fieldset><legend>{p["pages"][0]}</legend><div class="opts">{radio("p-pages", p["pages"][1], 1)}</div></fieldset><fieldset><legend>{p["does"][0]}</legend><div class="opts">{check("p-does", p["does"][1])}</div></fieldset><fieldset><legend>{p["have"][0]}</legend><div class="opts">{check("p-have", p["have"][1])}</div></fieldset></div>
+<div class="res" aria-live="polite"><h3 class="h3">{p["out"]}</h3><p class="req"></p><h3 class="h3">{p["need"]}</h3><ul class="plist"></ul><div class="acts"><a class="btn" href="#contact" data-use>{p["use"]} <i aria-hidden="true">→</i></a><button class="txtlink" type="button" data-copy>{p["copy"]}</button></div></div></form></div></section>'''
 
 def steps(L):
     return '<ol class="steps">' + "".join(f'<li><h3 class="h3">{a}</h3><p>{b}</p></li>' for a,b in T[L]["steps"]) + "</ol>"
@@ -280,11 +368,12 @@ def faq_sec(L):
     return f'<section class="sec alt" id="faq"><div class="wrap split"><h2 class="h2">{t["faq_head"]}</h2><div class="faq">{items}</div></div></section>'
 
 def page_services(L, pre):
-    t = T[L]; out = []
+    t = T[L]; out = []; g = guides.T[L]
+    see = f'<a class="txtlink more" href="samples.html">{t["see_samples"]}</a>'
     for i,(a,b,lst,cta,msg) in enumerate(t["svc_detail"]):
         li = "".join(f"<li>{x}</li>" for x in lst)
-        out.append(f'<article class="svc" id="s{i+1}"><div><h2 class="h2">{a}</h2><p class="lead">{b}</p><a class="btn line" href="#contact" data-msg="{html.escape(msg, quote=True)}">{cta} <i aria-hidden="true">→</i></a></div><ul class="plist">{li}</ul></article>')
-    return intro(t["services_intro"], L, "services") + f'<section><div class="wrap">{"".join(out)}</div></section>' + faq_sec(L)
+        out.append(f'<article class="svc" id="s{i+1}"><div><h2 class="h2">{a}</h2><p class="lead">{b}</p><a class="btn line" href="#contact" data-msg="{html.escape(msg, quote=True)}">{cta} <i aria-hidden="true">→</i></a>{see if i == 0 else ""}</div><ul class="plist">{li}</ul></article>')
+    return intro(t["services_intro"], L, "services") + f'<section><div class="wrap">{"".join(out)}</div></section>' + plan_sec(L) + f'<section class="sec"><div class="wrap split"><h2 class="h2">{g["head"]}</h2>{guide_list(L)}</div></section>' + faq_sec(L)
 
 def page_work(L, pre):
     t = T[L]; out = []
@@ -321,12 +410,12 @@ def contact(L):
 </form></div></section>
 '''
 
-def footer(L, pre):
+def footer(L, pre, p):
     t = T[L]; n = t["nav"]
-    links = "".join(f'<a href="{fn(k)}">{n[k]}</a>' for k in PAGES)
+    links = "".join(f'<a href="{fn(k)}">{n[k]}</a>' for k in PAGES) + f'<a href="guides.html">{t["guides"]}</a>'
     return f'''<footer class="ft"><div class="wrap"><span>© {TODAY[:4]} PG AI Solutions · {t["contact"]["where_v"]}</span><nav aria-label="Footer">{links}<a href="{t["privacy_href"]}">{t["privacy"]}</a><a href="terms.html">{t["terms"]}</a></nav></div></footer>
 <script src="{pre}assets/map.js?v={V}" defer></script>
-<script src="{pre}assets/site.js?v={V}" defer></script>
+{f'<script src="{pre}assets/qr.js?v={V}" defer></script>' if p == "samples" else ""}{f'<script src="{pre}assets/demos.js?v={V}" defer></script>' if p in ("samples", "services") else ""}<script src="{pre}assets/site.js?v={V}" defer></script>
 </body>
 </html>
 '''
@@ -341,14 +430,16 @@ def page_terms(L, pre):
     h = ("Terms of use","The rules for using this website.") if L=="en" else ("Όροι χρήσης","Οι κανόνες χρήσης αυτού του ιστότοπου.")
     return intro(h, L, "terms") + f'<section class="sec"><div class="wrap"><article class="prose">{body}</article></div></section>'
 
-BUILD = dict(index=page_index, services=page_services, work=page_work, studio=page_studio, privacy=page_privacy, terms=page_terms)
+BUILD = dict(index=page_index, services=page_services, samples=page_samples, guides=page_guides, **{k: page_guide(k) for k in guides.ORDER}, work=page_work, studio=page_studio, privacy=page_privacy, terms=page_terms)
 for L in ("en", "el"):
     pre = "../" if L == "el" else ""
-    for p in PAGES + ["privacy", "terms"]:
-        body = head(L, p, pre) + header(L, p, pre) + '<main id="main">\n' + BUILD[p](L, pre) + '\n</main>\n' + (contact(L) if p not in ("privacy", "terms") else "") + footer(L, pre)
+    for p in PAGES + GUIDES + LEGAL:
+        body = head(L, p, pre) + header(L, p, pre) + '<main id="main">\n' + BUILD[p](L, pre) + '\n</main>\n' + (contact(L) if p not in LEGAL else "") + footer(L, pre, p)
         path = os.path.join(ROOT, "el" if L == "el" else "", "index.html" if p == "index" else f"{p}.html")
         open(path, "w", encoding="utf-8").write(body)
         print("wrote", os.path.relpath(path, ROOT))
+
+samples.write_samples(ROOT)
 
 # 404 (served from any path, so every link is absolute)
 nf = head("en", "index", BASE + "/").replace(T["en"]["titles"]["index"], "Page not found | PG AI Solutions").replace('content="index,follow,max-image-preview:large"', 'content="noindex"')
@@ -362,7 +453,7 @@ print("wrote 404.html")
 
 # sitemap
 urls = []
-for p in PAGES + ["privacy", "terms"]:
+for p in PAGES + GUIDES + LEGAL:
     for L in ("en","el"):
         loc = url(L,p)
         alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{url(l,p)}"/>' for l in ("en","el")) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en",p)}"/>'

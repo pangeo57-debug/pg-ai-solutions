@@ -4,7 +4,7 @@
 The hero is a street map. The PG mark draws itself, turns into a route, and the route is improved until it is the shortest one. Visitors tap to add or remove stops and it solves again.
 
 Owner's decisions that stand (November and December 2026):
-four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only.
+four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only; on 27 December 2026: sample sites, things to try, a request list and four guides, with no prices of ours anywhere.
 
 Copy follows `.claude/skills/human-writing` and `.claude/skills/avoid-ai-slop`. Examples are labelled as examples.
 
@@ -74,13 +74,22 @@ Radius: 12px for buttons and images, 8px for inputs.
 - SEO: a search result preview from what the visitor types. It runs in the browser and sends nothing.
 - Apps: RoutePal's own example week, before and after.
 
+## Samples, things to try, guides
+
+- Six made-up businesses (`scripts/samples/*.html`, texts in Greek, `en.txt` for English). They are samples, never projects: the page says so in its first lines, every sample carries a black bar that says the business is made up, they are `noindex`, out of the sitemap, and have no real phone link. Do not move them to Work.
+- Each sample has its own colors and fonts on purpose. Fonts are open source and served from `assets/demo/fonts`. Photos of the samples: `node scripts/samples/shots.cjs`, after the build.
+- Before and after: the "before" page is ours too, made for the comparison, and the page says it.
+- Bookings, cart and QR menu run in the browser and send nothing (`assets/demos.js`, `assets/qr.js`). The euro amounts there belong to the made-up shops.
+- The request list on Services writes a message the visitor can send to us or copy for someone else. It never shows a price or an estimate.
+- Guides (`scripts/guides.py`) must hold whoever the reader chooses. No claim we cannot back, and anything about law or tax sends the reader to a professional.
+
 ## Motion
 
 `--ease-out: cubic-bezier(.23,1,.32,1)`. Headline words rise in once. Buttons scale to .97 when pressed. Hover changes only where there is a mouse. Nothing fades in on scroll.
 
 ## Images
 
-Real screenshots of our own work only, from the live apps with example data. Replace them when an app changes its look.
+Real screenshots of our own work only, from the live apps with example data. Replace them when an app changes its look. The one exception is the Samples page, below.
 
 ## Do not
 
