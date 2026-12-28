@@ -4,7 +4,7 @@
 import json, os, html, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://pangeo57-debug.github.io/pg-ai-solutions"
-V = "30"
+V = "31"
 GA4_ID = os.environ.get("PG_GA4_ID") or os.environ.get("GA4_MEASUREMENT_ID") or ""
 TURNSTILE_SITE_KEY = os.environ.get("PG_TURNSTILE_SITE_KEY") or ""
 TODAY = datetime.date.today().isoformat()
@@ -43,8 +43,8 @@ T = {
   descs=dict(index="Websites, AI agents, SEO and apps for small businesses in Patras and across Greece. Tell us what you need and we reply within one working day.", services="Websites and e-shops, AI agents for messages and bookings, SEO and custom apps, from one studio in Patras. You get a written proposal first.", work="What PG AI Solutions has built: RoutePal for appointments and routes, Cash Flow for income and expenses, and the MathDecoded tutoring site.", studio="PG AI Solutions is a small studio in Patras, Greece. See how we work, from the first call to the finished website, AI agent or app.", privacy="How the PG AI Solutions website handles personal data: what we collect, why, who receives it, how long we keep it and your rights.", terms="Terms of use for the PG AI Solutions website in Patras: content, accuracy of information, links to other sites and governing law."),
   crumb="Home", skip="Skip to content",
   og_alt="PG AI Solutions: websites, AI agents, SEO and apps from Patras, Greece",
-  hero=dict(h1=[("Websites, AI agents and SEO",0),("for small businesses in Patras.",1)], sub="This map finds the shortest way through every stop. We wrote it, and we can write something for your business too.", cta="Tell us what you need", link="See our work",
-   hint="Tap the map to add a stop.", again="New stops", aria="Interactive map with streets and stops. A program finds the shortest route through all the stops."),
+  hero=dict(h1="Websites, AI agents and SEO in Patras", sub="For small businesses that want people to find them on Google and on their phone.", cta="Tell us what you need", link="See our work",
+   hint="Tap the city to add a stop.", again="New stops", aria="Interactive map with streets and stops. A program finds the shortest route through all the stops."),
   svc_head="What we do",
   svcs=[
    ("Websites & e-shops","Fast sites in Greek and English, that you own.","About websites"),
@@ -81,7 +81,7 @@ T = {
   spec=[("Where","Patras, Greece"),("What","Websites, AI agents, SEO, apps"),("Languages","Greek and English"),("Clients","In Patras and remotely")],
   proc_head="How a project goes",
   steps=[("We talk","By phone or in person. You tell us what you want and who will use it."),("You get a proposal","What is included, how long it takes and what it costs, in writing."),("We build it in parts","You see each part working before we start the next."),("It goes live","We hand over the accounts and stay for changes and problems.")],
-  how=("The map on our home page","It starts with the stops in random order. Then it changes the order again and again, and keeps every change that makes the route shorter. RoutePal does the same for real appointments, where people also have hours and the roads have traffic.","Try the map"),
+  how=("The route on our home page","It starts with the stops in random order. Then it changes the order again and again, and keeps every change that makes the route shorter. RoutePal does the same for real appointments, where people also have hours and the roads have traffic.","Try it"),
   contact=dict(h="Tell us what you need", lead="Write it the way you would say it. We reply within one working day.", phone="Phone", where="Studio", where_v="Patras, Greece",
     consent='By sending this form you agree to our <a href="privacy.html">privacy policy</a>.', who1="New project", who2="Partnership", subj1="New project inquiry · PG AI Solutions", subj2="Collaboration inquiry · PG AI Solutions",
     name="Name", mail="Email", msg="Message", ph_msg="For example: I run a small hotel and need a new site with bookings.", send="Send message", start="Start with one of these:",
@@ -97,8 +97,8 @@ T = {
   descs=dict(index="Κατασκευή ιστοσελίδων, AI agents, SEO και εφαρμογές για μικρές επιχειρήσεις στην Πάτρα και σε όλη την Ελλάδα. Απαντάμε σε μία εργάσιμη.", services="Κατασκευή ιστοσελίδων και e-shop, AI agents για μηνύματα και ραντεβού, SEO και εφαρμογές από ένα studio στην Πάτρα. Πρώτα γραπτή πρόταση.", work="Τι έχει φτιάξει η PG AI Solutions: το RoutePal για ραντεβού και διαδρομές, το Cash Flow για έσοδα και έξοδα και το site του MathDecoded.", studio="Η PG AI Solutions είναι μικρό studio στην Πάτρα. Δείτε πώς δουλεύουμε, από την πρώτη κουβέντα μέχρι την έτοιμη ιστοσελίδα ή εφαρμογή.", privacy="Πώς ο ιστότοπος της PG AI Solutions διαχειρίζεται προσωπικά δεδομένα: τι συλλέγουμε, γιατί, ποιος τα λαμβάνει, για πόσο και τα δικαιώματά σας.", terms="Όροι χρήσης του ιστότοπου της PG AI Solutions στην Πάτρα: περιεχόμενο, ακρίβεια πληροφοριών, σύνδεσμοι προς άλλα site και εφαρμοστέο δίκαιο."),
   crumb="Αρχική", skip="Μετάβαση στο περιεχόμενο",
   og_alt="PG AI Solutions: ιστοσελίδες, AI agents, SEO και εφαρμογές από την Πάτρα",
-  hero=dict(h1=[("Ιστοσελίδες, AI agents και SEO",0),("για μικρές επιχειρήσεις στην Πάτρα.",1)], sub="Ο χάρτης βρίσκει τον πιο σύντομο δρόμο για όλες τις στάσεις. Τον φτιάξαμε εμείς, και μπορούμε να φτιάξουμε κάτι και για τη δική σας δουλειά.", cta="Πείτε μας τι χρειάζεστε", link="Δείτε τα έργα μας",
-   hint="Πατήστε στον χάρτη για να βάλετε στάση.", again="Νέες στάσεις", aria="Διαδραστικός χάρτης με δρόμους και στάσεις. Ένα πρόγραμμα βρίσκει τη συντομότερη διαδρομή για όλες τις στάσεις."),
+  hero=dict(h1="Ιστοσελίδες, AI agents και SEO στην Πάτρα", sub="Για μικρές επιχειρήσεις που θέλουν να τις βρίσκει ο κόσμος στο Google και στο κινητό.", cta="Πείτε μας τι χρειάζεστε", link="Δείτε τα έργα μας",
+   hint="Πατήστε στην πόλη για να βάλετε στάση.", again="Νέες στάσεις", aria="Διαδραστικός χάρτης με δρόμους και στάσεις. Ένα πρόγραμμα βρίσκει τη συντομότερη διαδρομή για όλες τις στάσεις."),
   svc_head="Τι κάνουμε",
   svcs=[
    ("Ιστοσελίδες & e-shop","Γρήγορα site στα ελληνικά και στα αγγλικά, που είναι δικά σας.","Για τις ιστοσελίδες"),
@@ -135,7 +135,7 @@ T = {
   spec=[("Πού","Πάτρα, Ελλάδα"),("Τι","Ιστοσελίδες, AI agents, SEO, εφαρμογές"),("Γλώσσες","Ελληνικά και αγγλικά"),("Πελάτες","Στην Πάτρα και από απόσταση")],
   proc_head="Πώς πάει ένα έργο",
   steps=[("Μιλάμε","Στο τηλέφωνο ή από κοντά. Μας λέτε τι θέλετε και ποιος θα το χρησιμοποιεί."),("Παίρνετε πρόταση","Τι περιλαμβάνει, πόσο χρόνο θέλει και πόσο κοστίζει, γραπτά."),("Το φτιάχνουμε σε κομμάτια","Βλέπετε κάθε κομμάτι να δουλεύει πριν αρχίσουμε το επόμενο."),("Βγαίνει στον αέρα","Σας δίνουμε τους λογαριασμούς και μένουμε για αλλαγές και προβλήματα.")],
-  how=("Ο χάρτης της αρχικής μας","Ξεκινάει με τις στάσεις σε τυχαία σειρά. Μετά αλλάζει τη σειρά ξανά και ξανά και κρατάει κάθε αλλαγή που κάνει τη διαδρομή πιο σύντομη. Το RoutePal κάνει το ίδιο με αληθινά ραντεβού, όπου οι άνθρωποι έχουν και ωράρια και οι δρόμοι έχουν κίνηση.","Δοκιμάστε τον χάρτη"),
+  how=("Η διαδρομή στην αρχική μας","Ξεκινάει με τις στάσεις σε τυχαία σειρά. Μετά αλλάζει τη σειρά ξανά και ξανά και κρατάει κάθε αλλαγή που κάνει τη διαδρομή πιο σύντομη. Το RoutePal κάνει το ίδιο με αληθινά ραντεβού, όπου οι άνθρωποι έχουν και ωράρια και οι δρόμοι έχουν κίνηση.","Δοκιμάστε την"),
   contact=dict(h="Πείτε μας τι χρειάζεστε", lead="Γράψτε το όπως θα το λέγατε. Απαντάμε μέσα σε μία εργάσιμη.", phone="Τηλέφωνο", where="Studio", where_v="Πάτρα, Ελλάδα",
     consent='Με την αποστολή συμφωνείτε με την <a href="privacy.html">πολιτική απορρήτου</a>.', who1="Νέο έργο", who2="Συνεργασία", subj1="Νέο αίτημα έργου · PG AI Solutions", subj2="Πρόταση συνεργασίας · PG AI Solutions",
     name="Όνομα", mail="Email", msg="Μήνυμα", ph_msg="Για παράδειγμα: έχω μικρό ξενοδοχείο και θέλω νέο site με κρατήσεις.", send="Αποστολή μηνύματος", start="Ξεκινήστε με ένα από αυτά:",
@@ -265,16 +265,11 @@ def demo_app(L, pre):
 
 def page_index(L, pre):
     t = T[L]; h = t["hero"]
-    k = 0; lines = []
-    for txt, acc in h["h1"]:
-        ws = []
-        for w in txt.split():
-            ws.append(f'<span class="wd{" g" if acc else ""}" style="--d:{60*k}ms">{w}</span>'); k += 1
-        lines.append(" ".join(ws))
+    h1 = " ".join(f'<span class="wd" style="--d:{60*k}ms">{w}</span>' for k, w in enumerate(h["h1"].replace("AI agents", "AI\u00a0agents").split(" ")))
     demos = [demo_site(L, pre), demo_agent(L), demo_seo(L), demo_app(L, pre)]
     rows = "".join(f'<article class="offer"><div class="ot"><h3 class="h2">{a}</h3><p>{b}</p><a class="txtlink" href="services.html#s{i+1}">{c} <i aria-hidden="true">→</i></a></div>{demos[i]}</article>' for i,(a,b,c) in enumerate(t["svcs"]))
-    return f'''<section class="hero" aria-labelledby="hero-h"><div class="wrap"><h1 class="h1" id="hero-h">{" ".join(lines)}</h1>
-<div class="map live" role="group" aria-label="{h["aria"]}"><canvas></canvas><div class="mapbar"><span>{h["hint"]}</span><button type="button" data-again>{h["again"]}</button></div></div>
+    return f'''<section class="hero" aria-labelledby="hero-h"><div class="wrap"><h1 class="h1" id="hero-h">{h1}</h1>
+<div class="map live" role="group" aria-label="{h["aria"]}"><div class="stage"><div class="city"></div><canvas data-film="{pre}assets/city/film-"></canvas><div class="city top"></div><canvas></canvas></div><noscript><style>.city{{opacity:1!important}}</style></noscript><div class="mapbar"><span>{h["hint"]}</span><button type="button" data-again>{h["again"]}</button></div></div>
 <div class="hero-sub"><p class="lead">{h["sub"]}</p><div class="hero-act"><a class="btn" href="#contact">{h["cta"]} <i aria-hidden="true">→</i></a><a class="txtlink" href="work.html">{h["link"]}</a></div></div></div></section>
 <section class="offers" aria-labelledby="svc-h"><div class="wrap"><h2 class="vh" id="svc-h">{t["svc_head"]}</h2>{rows}</div></section>
 '''

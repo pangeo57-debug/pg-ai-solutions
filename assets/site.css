@@ -6,16 +6,16 @@
   --bg:#06080F; --bg2:#0C111D; --bg3:#131A29; --line:#1C2436; --line2:#3A465F;
   --ink:#EEF1F7; --mute:#A3ACBF;
   --sky:#0593C6; --sky-ink:#3FB8EA; --pink:#D83995; --pink-ink:#EE6DB5; --ok:#2FD27A;
-  --grad-text:linear-gradient(90deg,var(--sky-ink),var(--pink-ink));
   --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --r-s:8px; --r:12px; --max:1240px; --gut:max(20px,env(safe-area-inset-left,0px)); --sec:clamp(72px,9vw,128px); --hh:68px;
-  --hd:rgba(6,8,15,.86); --hud:#0C111D; --btn-hover:#FFFFFF; --street:#20293C; --avenue:#141B2A; --ph:#8A93A9;
+  --hd:rgba(6,8,15,.86); --hud:#0C111D; --btn-hover:#FFFFFF; --street:#20293C; --avenue:#141B2A; --ph:#8A93A9; --fade9:rgba(6,8,15,.9); --fade0:rgba(6,8,15,0);
+  --ground-d:url(city/ground-d-dark.webp); --top-d:url(city/top-d-dark.webp); --ground-p:url(city/ground-p-dark.webp); --top-p:url(city/top-p-dark.webp);
   color-scheme:dark;
 }
 /* light theme: follows the device, or the header toggle (data-theme) */
-:root[data-theme="light"]{--bg:#FFFFFF;--bg2:#F3F6FA;--bg3:#E9EFF5;--line:#DCE5ED;--line2:#A9BCCA;--ink:#0B1A26;--mute:#4A6072;--sky-ink:#046E95;--pink-ink:#A82470;--ok:#0E7F47;--grad-text:linear-gradient(90deg,var(--sky),var(--pink));--hd:rgba(255,255,255,.9);--hud:#FFFFFF;--btn-hover:#046E95;--street:#D3DEE7;--avenue:#E8EEF3;--ph:#5F7385;color-scheme:light;}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFFFFF;--bg2:#F3F6FA;--bg3:#E9EFF5;--line:#DCE5ED;--line2:#A9BCCA;--ink:#0B1A26;--mute:#4A6072;--sky-ink:#046E95;--pink-ink:#A82470;--ok:#0E7F47;--grad-text:linear-gradient(90deg,var(--sky),var(--pink));--hd:rgba(255,255,255,.9);--hud:#FFFFFF;--btn-hover:#046E95;--street:#D3DEE7;--avenue:#E8EEF3;--ph:#5F7385;color-scheme:light;}}
+:root[data-theme="light"]{--bg:#FFFFFF;--bg2:#F3F6FA;--bg3:#E9EFF5;--line:#DCE5ED;--line2:#A9BCCA;--ink:#0B1A26;--mute:#4A6072;--sky-ink:#046E95;--pink-ink:#A82470;--ok:#0E7F47;--hd:rgba(255,255,255,.9);--hud:#FFFFFF;--btn-hover:#046E95;--street:#D3DEE7;--avenue:#E8EEF3;--ph:#5F7385;--fade9:rgba(255,255,255,.9);--fade0:rgba(255,255,255,0);--ground-d:url(city/ground-d-light.webp);--top-d:url(city/top-d-light.webp);--ground-p:url(city/ground-p-light.webp);--top-p:url(city/top-p-light.webp);color-scheme:light;}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#FFFFFF;--bg2:#F3F6FA;--bg3:#E9EFF5;--line:#DCE5ED;--line2:#A9BCCA;--ink:#0B1A26;--mute:#4A6072;--sky-ink:#046E95;--pink-ink:#A82470;--ok:#0E7F47;--hd:rgba(255,255,255,.9);--hud:#FFFFFF;--btn-hover:#046E95;--street:#D3DEE7;--avenue:#E8EEF3;--ph:#5F7385;--fade9:rgba(255,255,255,.9);--fade0:rgba(255,255,255,0);--ground-d:url(city/ground-d-light.webp);--top-d:url(city/top-d-light.webp);--ground-p:url(city/ground-p-light.webp);--top-p:url(city/top-p-light.webp);color-scheme:light;}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
@@ -68,26 +68,33 @@ button,input,select,textarea{font:inherit;color:inherit}
   .btn:hover i,.txtlink:hover i{transform:translateX(4px)}.txtlink:hover{text-decoration-color:currentColor}
 }
 
-/* the street map */
+/* the street map (inner pages) and the city (home) */
 .map{position:relative}
-.map canvas{position:absolute;inset:0;width:100%;height:100%}
-.map.live canvas{cursor:crosshair;touch-action:manipulation}
-.mapbar{position:absolute;right:max(20px,calc((100vw - var(--max))/2 + 20px));bottom:26px;display:flex;align-items:center;gap:16px;font-size:16px;color:var(--mute)}
+.map canvas,.city,.stage video{position:absolute;inset:0;width:100%;height:100%}
+.stage{position:absolute;inset:0;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.city{background:var(--ground-d) 50%/cover no-repeat}.city.top{background-image:var(--top-d)}
+.stage canvas,.city{opacity:0}.map.on .stage canvas,.map.on .city{opacity:1}
+.stage canvas,.city.top{pointer-events:none}
+.stage video{object-fit:cover;opacity:0;transition:opacity .3s ease;pointer-events:none}.stage video.run{opacity:1}.stage video.off{opacity:0;transition-duration:.4s}
+/* without the video the buildings come up behind the pen, left to right */
+.map.write .city.top{-webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/320% 100% no-repeat;mask:linear-gradient(100deg,#000 40%,transparent 60%) 100% 0/320% 100% no-repeat;animation:rise 2.1s cubic-bezier(.45,.05,.4,1) both}
+.map.write .city:not(.top){animation:come .5s ease both}@keyframes come{from{opacity:0}}
+@keyframes rise{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.mapbar{position:absolute;right:max(20px,calc((100vw - var(--max))/2 + 20px));bottom:26px;display:flex;align-items:center;gap:16px;font-size:16px;color:var(--ink);z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:6px 6px 6px 18px}
 .mapbar button{white-space:nowrap;min-height:44px;padding:8px 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;transition:transform .16s var(--ease-out),border-color .12s ease}
 .mapbar button:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.mapbar button:hover{border-color:var(--ink)}}
 
-/* home hero: text on the left, the map runs off the right edge */
+/* home hero: text on the left, the city runs off the right edge */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{min-height:min(820px,calc(100svh - var(--hh)));display:flex;flex-direction:column;justify-content:center;gap:28px;padding-block:56px}
-.hero .h1,.hero-sub{position:relative;z-index:2;width:min(47%,570px);pointer-events:none}
+.hero .wrap{min-height:min(820px,calc(100svh - var(--hh)),57vw);display:flex;flex-direction:column;justify-content:center;gap:28px;padding-block:56px}
+.hero .h1,.hero-sub{position:relative;z-index:2;width:min(45%,560px);pointer-events:none}
 .hero-sub>*{pointer-events:auto}
 .hero-sub .lead{max-width:27em}
-.hero .map{position:absolute;inset:0 0 0 46%}
-.hero .map canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
+.hero .map{position:absolute;inset:0 0 0 max(0px,calc((100vw - 1500px)/2))}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 26%,var(--fade9) 38%,var(--fade0) 51%)}
 .hero-act{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap;margin-top:30px}
 .wd{display:inline-block;padding-bottom:.18em;margin-bottom:-.18em;animation:up .6s var(--ease-out) var(--d,0ms) backwards}
-.wd.g{background:var(--grad-text) no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 
 /* what we do: each row carries something that works */
@@ -217,9 +224,11 @@ form.cf{display:grid;gap:20px;align-content:start}
   .nav{gap:18px}
   .hero .wrap{min-height:0;gap:22px;padding-block:32px 48px}
   .hero .h1,.hero-sub{width:auto}
-  .hero .map{position:relative;inset:auto;height:clamp(290px,80vw,440px);margin-inline:calc(-1*var(--gut)) -20px}
-  .hero .map canvas{-webkit-mask-image:none;mask-image:none}
-  .mapbar{font-size:15px;line-height:1.35;left:var(--gut);right:20px;bottom:10px;justify-content:space-between}
+  .hero .map{position:relative;inset:auto;margin-inline:calc(-1*var(--gut)) -20px}
+  .stage{position:relative;inset:auto;height:min(84vw,540px)}
+  .city{background-image:var(--ground-p)}.city.top{background-image:var(--top-p)}
+  .stage::after{background:linear-gradient(var(--bg),var(--fade0) 14%,var(--fade0) 90%,var(--bg))}
+  .mapbar{position:static;margin:4px 20px 0 var(--gut);padding:0;border:0;font-size:16px;line-height:1.35;justify-content:space-between;color:var(--mute)}
   .hero-act{margin-top:24px}
   .intro .map{display:none}
   .offer,.split,.svc,.p-routepal,.p-cashflow,.p-mathdecoded,.contact .wrap{grid-template-columns:minmax(0,1fr)}
@@ -242,7 +251,7 @@ form.cf{display:grid;gap:20px;align-content:start}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .wd,.out .run li{animation:none}
+  .wd,.out .run li,.map.write .city{animation:none}
   *{transition:none!important}
 }
 
