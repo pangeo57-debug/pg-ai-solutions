@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist"
 ZIP = OUT / "pg-ai-solutions-client-handover.zip"
 
-INCLUDE_DIRS = ("assets", "el", "logo")
+INCLUDE_DIRS = ("assets", "el", "logo", "scripts/content")
 INCLUDE_FILES = (
     "404.html", "_headers", "index.html", "privacy.html", "robots.txt",
     "services.html", "sitemap.xml", "studio.html", "terms.html", "work.html",

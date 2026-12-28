@@ -4,7 +4,7 @@
 The hero is a street map. The PG mark draws itself, turns into a route, and the route is improved until it is the shortest one. Visitors tap to add or remove stops and it solves again.
 
 Owner's decisions that stand (November and December 2026):
-four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only.
+four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only; on 27 December 2026: the site keeps this look and these pages, only texts change (no sample sites, no demo shop), and no prices are added.
 
 Copy follows `.claude/skills/human-writing` and `.claude/skills/avoid-ai-slop`. Examples are labelled as examples.
 
