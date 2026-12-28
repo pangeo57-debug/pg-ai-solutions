@@ -1,7 +1,7 @@
 # PG AI Solutions: design system
 
 **Direction: show it working.** Every service on the home page carries something the visitor can use or open.
-The hero is a small white city seen from above (lit windows at night in the dark theme). The PG mark is written on its streets while the buildings come up, then it lifts off and lands as a route that goes to the stops. The route is improved until it is the shortest one. Visitors tap to add or remove stops and it solves again.
+The hero is a small white city seen from above (lit windows at night in the dark theme). The PG mark is written on its streets while the buildings come up, then it lifts off and lands on the stops. The search then shows: blue from the left end and pink from the right end spread along every street, each stop takes the colour that reaches it, and when they have met only the shortest route stays. Visitors tap to add or remove stops and it searches again.
 
 Owner's decisions that stand (November and December 2026):
 four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only; on 27 December 2026: the site keeps this look and these pages, only texts change (no sample sites, no demo shop), and no prices are added; on 28 December 2026: the one exception is the home hero, now the city with the PG mark that becomes the route.
@@ -61,7 +61,7 @@ Radius: 12px for buttons and images, 8px for inputs.
 
 - Streets, on the home city and on the inner maps, are a generated grid, not a real map of Patras. Do not caption it as Patras.
 - `.map.live` (home) is interactive: tap a street corner to add a stop, tap a stop to remove it, "New stops" starts over. 13 stops at most.
-- Sequence on the home page: PG is written in about 2.8s (1.5s without the video), holds for half a second, becomes a route in random order, then each improvement moves the line once. The last step is the exact shortest open route from the blue start. A dot then drives the route and each stop answers when it passes.
+- Sequence on the home page: PG is written in about 2.8s (1.5s without the video), holds for half a second, becomes a line through the stops in random order. That line fades while the search spreads from both ends (2.2s, 1.5s after a tap). The spread is real: street distances from the two ends (Dijkstra), each street in the colour of the nearer end. Then the exact shortest route from the blue end to the pink end is drawn from both sides and the rest fades. A dot then drives the route and each stop answers when it passes.
 - Layers in `.stage`, bottom to top: `ground-*` (empty streets), the route canvas, `top-*` (buildings, trees and their shadows with transparency, so the route runs behind them), the stops canvas, and the opening video on top until it ends.
 - The video is an extra. If the browser refuses autoplay, is slow (1.8s) or saves data, the canvas writes the mark and the city comes up with it. Nothing on the page may depend on the video.
 - `assets/city/`: `d` is for screens over 900px (1920x1114), `p` for phones (1080x1108), each in `light` and `dark`. The street positions and the camera at the top of `map.js` belong to these pictures. New pictures need new numbers there.
