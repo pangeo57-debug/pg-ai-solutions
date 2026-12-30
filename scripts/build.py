@@ -12,11 +12,11 @@ LOGO = open(os.path.join(ROOT, "logo/pg-mark.svg"), encoding="utf-8").read().rep
 PAGES = ["index", "services", "work", "studio"]
 
 PROJECTS = [
- dict(id="routepal", img="routepal", size=(640,1081), live="https://pangeo57-debug.github.io/routiq/routiq.html",
+ dict(id="routepal", img="routepal", size=(640,1081), live="https://routepal-app.gmjvbyb6wp-e72.workers.dev/",
   en=dict(kind="Appointment and route planning", name="RoutePal", status="Live",
    desc="For people who visit clients all week. You enter clients and hours, and it builds the week with less driving.",
    pts=["Appointments fit around each client's hours","A map and navigation for every stop","Locks the visits you don't want moved","Sends the new times to clients"]),
-  el=dict(kind="Ραντεβού και διαδρομές", name="RoutePal", status="Live",
+  el=dict(live="https://routepal-app.gmjvbyb6wp-e72.workers.dev/el/", kind="Ραντεβού και διαδρομές", name="RoutePal", status="Live",
    desc="Για όσους γυρίζουν σε πελάτες όλη την εβδομάδα. Βάζετε πελάτες και ώρες, και φτιάχνει το πρόγραμμα με λιγότερη οδήγηση.",
    pts=["Τα ραντεβού μπαίνουν στις ώρες που μπορεί ο κάθε πελάτης","Χάρτης και πλοήγηση για κάθε στάση","Κλειδώνετε όσα ραντεβού δεν θέλετε να αλλάξουν","Στέλνει τις νέες ώρες στους πελάτες"])),
  dict(id="cashflow", img="cashflow", size=(640,1255), live="https://pangeo57-debug.github.io/cash-flow/",
@@ -175,7 +175,7 @@ def schema(L, p):
         items = []
         for i,pj in enumerate(PROJECTS):
             d = pj[L]; it = {"@type":"CreativeWork","name":d["name"],"description":d["desc"],"genre":d["kind"],"image":f'{BASE}/assets/work/{pj["img"]}.webp',"creator":{"@id":org}}
-            if pj["live"]: it["url"] = pj["live"]
+            if pj["live"]: it["url"] = d.get("live", pj["live"])
             items.append({"@type":"ListItem","position":i+1,"item":it})
         g.append({"@type":"ItemList","name":plain(t["work_intro"][0]),"itemListElement":items})
     return {"@context":"https://schema.org","@graph":g}
@@ -295,7 +295,7 @@ def page_work(L, pre):
         d = pj[L]; w, hh = pj["size"]
         li = "".join(f"<li>{x}</li>" for x in d["pts"])
         out.append(f'''<article class="proj p-{pj["id"]}" id="{pj["id"]}"><div class="pshot">{shot(pre, pj["img"], w, hh, d["name"]+": "+d["kind"].lower())}</div>
-<div class="pbody"><span class="kind">{d["kind"]}</span><h2 class="h2">{d["name"]}</h2><p class="lead">{d["desc"]}</p><ul class="plist">{li}</ul><p><a class="btn" href="{pj["live"]}" target="_blank" rel="noopener" aria-label="{t["live"]}: {d["name"]}">{t["live"]} <i aria-hidden="true">↗</i></a></p></div></article>''')
+<div class="pbody"><span class="kind">{d["kind"]}</span><h2 class="h2">{d["name"]}</h2><p class="lead">{d["desc"]}</p><ul class="plist">{li}</ul><p><a class="btn" href="{d.get("live", pj["live"])}" target="_blank" rel="noopener" aria-label="{t["live"]}: {d["name"]}">{t["live"]} <i aria-hidden="true">↗</i></a></p></div></article>''')
     return intro(t["work_intro"], L, "work") + f'<section><div class="wrap">{"".join(out)}</div></section>'
 
 def page_studio(L, pre):
