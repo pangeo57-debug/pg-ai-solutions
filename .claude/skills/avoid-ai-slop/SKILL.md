@@ -40,11 +40,11 @@ Pair with `DESIGN.md` (tokens and its "Do not" list) and the `seo` skill. Page t
 
 Not one of these is wrong alone. Slop is when a page has five of them and nothing else.
 
-- **Type.** Inter, Roboto, Poppins or system sans at default weights, used for everything. We use Manrope plus a mono for labels. Pick a face for a reason, keep two families at most, and give headings real size contrast and tight tracking. Never pair a display serif with a gradient.
+- **Type.** Inter, Roboto, Poppins or system sans at default weights, used for everything. We use Manrope. Pick a face for a reason, keep two families at most, and give headings real size contrast and tight tracking. Never pair a display serif with a gradient.
 - **Gradients.** Purple-to-blue or indigo-to-pink hero backgrounds, gradient text on every heading, blurred colour blobs behind content, glowing orbs. Our gradient is the route, at most one per viewport (`DESIGN.md`).
 - **Triplets.** A row of three equal cards, each with an icon on top, a bold title and two lines of text. Also three pricing tiers with the middle one highlighted, three stats in a row, three testimonials. If you have three things, check they are really three, then give them different sizes and weights, or make it a list.
 - **Cards and frames.** Everything in a rounded box with a border and a soft shadow, boxes nested in boxes, a coloured left border on callouts, glassmorphism. Let spacing and a hairline do the grouping. Fewer containers.
-- **Bezels and mockups.** Generic floating browser windows with three traffic-light dots, perfect iPhone bezels with a fake notch around a Dribbble-style dashboard, tilted 3D screens with a reflection, chatbot bubbles with "Hi! How can I help?". Use real screenshots of real work. Our phone frames are a flat `--phone-b` frame around real app screens.
+- **Bezels and mockups.** Generic floating browser windows with three traffic-light dots, perfect iPhone bezels with a fake notch around a Dribbble-style dashboard, tilted 3D screens with a reflection, chatbot bubbles with "Hi! How can I help?". Use real screenshots of real work. Ours are our own renders (`scripts/render`) around real screens of real work.
 - **Icons.** Lucide or emoji icons as decoration above every heading, in a tinted rounded square. We use text arrows only.
 - **Imagery.** Stock photos of smiling people at laptops, AI-rendered 3D blobs, robot hands, glowing brains, neural-network line art. Use our own artwork or nothing.
 - **Layout.** Everything centred, one idea per full-height section, eyebrow pill + huge heading + subhead + two buttons + logo strip as the page skeleton, alternating image left/right. Left-align, vary the rhythm, let one section break the grid.

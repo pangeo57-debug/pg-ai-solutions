@@ -1,89 +1,89 @@
 # PG AI Solutions: design system
 
-**Direction: show it working.** Every service on the home page carries something the visitor can use or open.
-The hero is a small white city seen from above (lit windows at night in the dark theme). The PG mark is written on its streets while the buildings come up, then it lifts off and lands on the stops. The search then shows: blue from the left end and pink from the right end spread along every street, each stop takes the colour that reaches it, and when they have met only the shortest route stays. Visitors tap to add or remove stops and it searches again.
+**Direction: show the product, say one thing.** Every service and every project gets its own tile: a name, one line, one or two actions, and a large picture of the real thing. Few words, a lot of room, our own colours.
 
-Owner's decisions that stand (November and December 2026):
-four services (websites, AI agents, SEO, apps); short texts and large type; the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the hero; no week-by-week estimates; no em dashes; projects are RoutePal, Cash Flow and MathDecoded only; on 27 December 2026: the site keeps this look and these pages, only texts change (no sample sites, no demo shop), and no prices are added; on 28 December 2026: the one exception is the home hero, now the city with the PG mark that becomes the route.
+Owner's brief, 2 January 2027: shorter pages, fewer words, better first screens, easier on every device. The way Apple hands over a product: minimal but expensive. In the colours already chosen. No dead white pages.
+
+Owner's decisions that still stand (November and December 2026): four services (websites, AI agents, SEO, apps); the PG mark shows for about a second and then becomes a route along streets; no distance numbers, no statistics strip and no phones in the home hero; no week-by-week estimates; no em dashes; projects are Oraroute, Cash Flow and MathDecoded only; no prices, no sample sites, no demo shop.
 
 Copy follows `.claude/skills/human-writing` and `.claude/skills/avoid-ai-slop`. Examples are labelled as examples.
 
----
+## Pages
 
-## Color (dark + light)
-
-Dark is the default design. Light follows the device (`prefers-color-scheme: light`) or the header toggle (`.theme`, stored in `localStorage` as `pg-theme`, applied before paint by an inline script in `<head>`). `theme-color` is `#06080F` in dark and `#FFFFFF` in light.
-
-**Light values** (same names, set on `:root[data-theme="light"]`): `--bg #FFFFFF`, `--bg2 #F3F6FA`, `--bg3 #E9EFF5`, `--line #DCE5ED`, `--line2 #A9BCCA`, `--ink #0B1A26`, `--mute #4A6072`, `--sky-ink #046E95`, `--pink-ink #A82470`, `--ok #0E7F47`, `--street #D3DEE7`, `--avenue #E8EEF3`. The canvas reads the same names, so it follows the theme.
-
-**Dark values:**
-
-| Token | Value | Role |
+| Page | First screen | Then |
 |---|---|---|
-| `--bg` | `#06080F` | Page background |
-| `--bg2` | `#0C111D` | Alternate sections, inputs, search preview |
-| `--bg3` | `#131A29` | Spare step above `--bg2` |
-| `--line` | `#1C2436` | Hairlines |
-| `--line2` | `#3A465F` | Stronger borders (inputs, language switch) |
-| `--ink` | `#EEF1F7` | Headings and body text (17.7:1 on `--bg`) |
-| `--mute` | `#A3ACBF` | Secondary text (8.8:1) |
-| `--sky` | `#0593C6` | Brand blue: logo, route start |
-| `--sky-ink` | `#3FB8EA` | Blue for text: numbers, search title, focus ring (8.8:1) |
-| `--pink` | `#D83995` | Brand pink: route end |
-| `--pink-ink` | `#EE6DB5` | Warnings and errors (7.1:1) |
-| `--ok` | `#2FD27A` | Success messages |
-| `--street`, `--avenue` | `#20293C`, `#141B2A` | Streets on the map |
+| Home | The night city fills the screen, the words stand on it | Four tiles, one per service; contact sentence |
+| Services | The sentence | Four names, one open at a time, its picture on the right; six questions; contact |
+| Work | The sentence | Oraroute standing in the city; MathDecoded; Cash Flow; contact |
+| Studio | The sentence | The city with a route of four stops, one over each step; contact |
 
-Rules:
-- The gradient means "route". It is used on the route, the PG mark and the logo. Nowhere else. The home headline is plain ink.
-- Primary action: `--ink` background, `--bg` text.
-- No glass, glow blobs or shadows. Hairlines and space separate things, not boxes.
+Before adding a section, take one out. Heights at 1440 px when this was made: home 3100, services 2400, work 2750, studio 2030.
 
-## Typography
+## Color
 
-Manrope 400 to 800, self-hosted, for everything. No monospace labels and no uppercase eyebrows.
-Body text is 18px. Nothing a visitor has to read is under 15px.
+Night is the default for everyone. The switch in the header sets day and remembers it (`data-theme="light"`, `localStorage` `pg-theme`, applied before paint by the inline script in `<head>`). Day is sky blue, never white.
 
-| Style | Size | Weight | Tracking |
+| Token | Night | Day | Role |
 |---|---|---|---|
-| `.h1` | `clamp(2.35rem, 4.7vw, 4.2rem)` | 800 | -0.04em |
-| `.h2` | `clamp(1.9rem, 3.2vw, 2.9rem)` | 800 | -0.035em |
-| `.h3` | `1.3rem` | 700 | -0.015em |
-| `.lead` | `clamp(1.12rem, 1.4vw, 1.25rem)` | 400 | 0 |
+| `--bg` | `#06080F` | `#D5E3EF` | Page |
+| `--bg2`, `--bg3` | `#0D1322`, `#151D31` | `#E6EFF7`, `#C4D6E6` | Fields, steps above the page |
+| `--line`, `--line2` | `#1E2740`, `#46526F` | `#B5CADC`, `#7E9AB1` | Hairlines, borders |
+| `--ink` | `#F2F5FA` | `#0A1824` | Text, main button |
+| `--mute` | `#A3ACBF` | `#3D5265` | Second half of a heading, secondary text |
+| `--sky`, `--sky-ink` | `#0593C6`, `#3FB8EA` | `#0593C6`, `#03597B` | Brand blue; blue for text |
+| `--pink`, `--pink-ink` | `#D83995`, `#EE6DB5` | `#D83995`, `#941B62` | Brand pink; warnings |
+| `--ok` | `#2FD27A` | `#0A6A3A` | Success |
+| `--t-night`, `--t-sky`, `--t-pink` | | | Tile grounds. One hue each, darker where the words are |
+
+- Sky and pink tiles are the same in both themes, with white text. Inside them `--ink`, `--mute` and `--bg` change, so buttons and links follow.
+- On the home page sky is top left and pink is bottom right: blue to pink, the same way the route runs.
+- The blue to pink gradient means "route". It is used on the route, the steps of a project on phones, and the PG mark. Nowhere else.
+
+## Type
+
+Manrope, self-hosted. Headings are all weight 600 with tight tracking (`-0.05em` for `.h1`, `-0.04em` for `.h2`). Nothing a visitor has to read is under 15px, except field labels (14px).
+A heading has two parts: the name in `--ink`, then what it does in `--mute` on its own line (`two()` in `build.py`). That replaces the paragraph under it.
 
 ## Layout
 
-Content width 1240px, side gutter 20px. Section padding `--sec`. Everything is left-aligned.
-Home rows are 5/7: the words on the left, the working example on the right. Below 900px they stack.
-Radius: 12px for buttons and images, 8px for inputs.
+- Tiles run to the edge of the screen with a 12px gap (10px on phones) and a 28px radius. Text columns are 1240px wide.
+- Home tiles are 7/5 and then 5/7. On phones they stack, words first, picture after.
+- Buttons are pills. One filled button in a group, the second is outlined.
+- Services: `<details name="svc">`. The picture lives inside each one and is placed on the right half with CSS, so it works without scripts. `services.html#s3` opens the third.
+- Under 900px the header keeps the logo, Contact and Menu. The menu is the same `<nav>`, shown as a full-screen popover.
 
-## The map (`assets/map.js`)
+## Contact
 
-- Streets, on the home city and on the inner maps, are a generated grid, not a real map of Patras. Do not caption it as Patras.
-- `.map.live` (home) is interactive: tap a street corner to add a stop, tap a stop to remove it, "New stops" starts over. 13 stops at most.
-- Sequence on the home page: PG is written in about 2.8s (1.5s without the video), holds for half a second, becomes a line through the stops in random order. That line fades while the search spreads from both ends (2.2s, 1.5s after a tap). The spread is real: street distances from the two ends (Dijkstra), each street in the colour of the nearer end. Then the exact shortest route from the blue end to the pink end is drawn from both sides and the rest fades. A dot then drives the route and each stop answers when it passes.
-- Layers in `.stage`, bottom to top: `ground-*` (empty streets), the route canvas, `top-*` (buildings, trees and their shadows with transparency, so the route runs behind them), the stops canvas, and the opening video on top until it ends.
-- The video is an extra. If the browser refuses autoplay, is slow (1.8s) or saves data, the canvas writes the mark and the city comes up with it. Nothing on the page may depend on the video.
-- `assets/city/`: `d` is for screens over 900px (1920x1114), `p` for phones (1080x1108), each in `light` and `dark`. The street positions and the camera at the top of `map.js` belong to these pictures. New pictures need new numbers there.
-- `.map.still` (inner page headers, 900px and up) shows one solved route.
-- It stops when it is off screen. With reduced motion only the solved route is shown.
-- No canvas `filter`: Safari does not support it.
+One sentence with gaps: what, for which business, name, email. Details and budget are behind "Add details" and are optional. A button with `data-want="n"` fills the first gap. It is the last thing on every page.
 
-## Home page examples
+## The home city (`assets/map.js`)
 
-- Websites: a real screenshot of MathDecoded.
-- AI agents: three fixed messages and the steps an agent takes. No live model. The third one shows the agent handing over to a person.
-- SEO: a search result preview from what the visitor types. It runs in the browser and sends nothing.
-- Apps: RoutePal's own example week, before and after.
+- Streets are a generated grid, not a real map of Patras. Do not caption it as Patras.
+- Tap a street corner to add a stop, tap a stop to remove it, "New stops" starts over. 13 stops at most. Stops stay on the right 43% of the screen, and on phones in the upper part, so that the route never crosses the title.
+- Sequence: PG is written in about 2.8s (1.5s without the video), holds for half a second and becomes a line through the stops. That line fades while the search spreads from both ends. The spread is real: street distances from the two ends (Dijkstra), each street in the colour of the nearer end. Then the exact shortest route is drawn from both sides. A dot drives it and each stop answers when it passes.
+- Layers in `.stage`, bottom to top: `ground-*`, the route canvas, `top-*` (buildings with transparency, so the route runs behind them), the stops canvas, and the opening video until it ends.
+- The video is an extra. If the browser refuses autoplay, is slow (1.8s) or saves data, the canvas writes the mark. Nothing may depend on the video.
+- `assets/city/`: `d` for screens over 900px (1920x1114), `p` for phones (1080x1108), each in `light` and `dark`. The street positions and the camera at the top of `map.js` belong to these pictures. The ground of the light pictures has the day page colour.
+- It stops when it is off screen. With reduced motion only the solved route is shown. No canvas `filter`: Safari does not support it.
+
+## Product pictures (`assets/work`)
+
+Rendered in Blender from real screenshots of our own work with example data. The scripts are in `scripts/render`. Never draw a screen that does not exist.
+
+| File | What | Ground |
+|---|---|---|
+| `sites-*` | MathDecoded on a laptop and a phone | transparent |
+| `cash-*` | Cash Flow | transparent |
+| `apps-el-*`, `apps-en-*` | Oraroute and Cash Flow | transparent |
+| `oraroute-el-d`, `-p`, and `en` | Oraroute in the city, wide and for phones | night |
+| `studio` | The route with four stops. They stand at 4.6%, 29.2%, 53.8% and 78.4% of the width, over the text columns | night |
+
+When an app changes its look, take new screenshots and render again.
 
 ## Motion
 
-`--ease-out: cubic-bezier(.23,1,.32,1)`. Headline words rise in once. Buttons scale to .97 when pressed. Hover changes only where there is a mouse. Nothing fades in on scroll.
-
-## Images
-
-Real screenshots of our own work only, from the live apps with example data. The city is our own 3D render. Replace them when an app changes its look.
+`--ease-out: cubic-bezier(.23,1,.32,1)`. The title rises in once. While scrolling, the hero tucks in and becomes a tile, and products settle into place (CSS scroll timelines; older browsers show the end state). Buttons scale to .97 when pressed. Everything is off with reduced motion.
 
 ## Do not
 
-Stock photos, icon-on-top cards in threes, gradient text on section headings, invented numbers or testimonials, placeholder text on a public page.
+White pages, stock photos, icon-on-top cards in threes, arrows after button text, small labels above headings, gradient text, invented numbers or testimonials, a second contact form, placeholder text on a public page.

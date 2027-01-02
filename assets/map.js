@@ -1,9 +1,8 @@
-/* PG AI Solutions: the street map.
-   .map.live  = home page. A small white city: the PG mark is written on its streets (video when it may autoplay,
+/* PG AI Solutions: the city on the home page.
+   A small city seen from above: the PG mark is written on its streets (video when it may autoplay,
                 canvas when not), lifts off and lands on the stops. Then the search shows: two colours spread from the left
                 and the right end along every street until they meet, and only the shortest route stays. Visitors add stops.
                 Layers, bottom to top: ground, route canvas, buildings with their shadows, stops canvas, video.
-   .map.still = inner page headers. One solved route, no interaction.
    The last step is always the exact shortest open route from the start (Held-Karp over street distances). */
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,36 +22,24 @@
     return function(X,Z,Y){var v=[X-EYE[0],(Y||0)-EYE[1],Z-EYE[2]],d=dot(v,f),u=q/d;return {x:ox+(cam.w*(.5+cam.shift)+dot(v,rt)*u)*z,y:oy+(cam.h/2-dot(v,up)*u)*z,s:u*z};};}
 
   function StreetMap(el){
-    var live=el.classList.contains('live'),box=el.querySelector('.stage')||el,cs=box.querySelectorAll('canvas'),c=cs[0],x=c.getContext('2d'),c2=cs[1]||null,x2=c2?c2.getContext('2d'):x,top=box.querySelector('.city.top');
-    var W,H,dpr,cell,nodes,adj,edges,safe,stops=[],order=[],SP={},N=420,col={},r=rng(live?77:4211);
+    var box=el.querySelector('.stage')||el,cs=box.querySelectorAll('canvas'),c=cs[0],x=c.getContext('2d'),c2=cs[1]||null,x2=c2?c2.getContext('2d'):x,top=box.querySelector('.city.top');
+    var W,H,dpr,cell,nodes,adj,safe,stops=[],order=[],SP={},N=420,col={},r=rng(77);
     var cur,from,to,gx=[0,1],t0=0,dur=1,sea=null,unit=1,phase='idle',street=0,raf=0,vis=false,started=false,exact=null,pop={},markIn=1,trav=0,last=0,at,kind='',lift=0,flat=0,wrote=450,hold=600,dirty=true,takes=0,passed=[],film=null,wait=0;
 
-    function colors(){var g=getComputedStyle(document.documentElement);['street','avenue','ink','bg','sky','pink','glow'].forEach(function(k){col[k]=g.getPropertyValue('--'+k).trim();});}
+    function colors(){var g=getComputedStyle(document.documentElement);['ink','bg','sky','pink'].forEach(function(k){col[k]=g.getPropertyValue('--'+k).trim();});}
 
-    /* ---- streets: a turned city grid with missing blocks, wider avenues and one diagonal ---- */
     function build(){
       var b=box.getBoundingClientRect();W=Math.round(b.width);H=Math.round(b.height);dpr=Math.min(2,devicePixelRatio||1);
       cs.forEach(function(k){k.width=W*dpr;k.height=H*dpr;k.getContext('2d').setTransform(dpr,0,0,dpr,0,0);});dirty=true;SP={};
-      if(live){city();return;}
-      var small=W<560;cell=small?38:58;var g=rng(small?911:2024),a=-.42,ca=Math.cos(a),sa=Math.sin(a),R=Math.ceil(Math.hypot(W,H)/cell/2)+2;
-      nodes=[];var id={},i,j,k;
-      for(i=-R;i<=R;i++)for(j=-R;j<=R;j++){var u=i*cell*1.18+(g()-.5)*cell*.16,v=j*cell*.86+(g()-.5)*cell*.16,px=W/2+u*ca-v*sa,py=H/2+u*sa+v*ca;
-        if(px<-cell*1.5||py<-cell*1.5||px>W+cell*1.5||py>H+cell*1.5)continue;id[i+','+j]=nodes.length;nodes.push({x:px,y:py,i:i,j:j});}
-      edges=[];adj=nodes.map(function(){return [];});
-      var add=function(p,q,w){if(p===undefined||q===undefined)return;var d=Math.hypot(nodes[p].x-nodes[q].x,nodes[p].y-nodes[q].y);edges.push([p,q,w]);adj[p].push([q,d]);adj[q].push([p,d]);};
-      nodes.forEach(function(n,p){var aj=(n.j%4+4)%4===0,ai=(n.i%4+4)%4===1;
-        if(aj||g()>.17)add(p,id[(n.i+1)+','+n.j],aj?1:0);
-        if(ai||g()>.17)add(p,id[n.i+','+(n.j+1)],ai?1:0);
-        if(n.i-n.j===1)add(p,id[(n.i+1)+','+(n.j+1)],1);});
-      safe={x0:W*.26,x1:W*.93,y0:H*.09,y1:H*.88};
+      city();
     }
     /* ---- the streets of the city pictures, seen through the same camera ---- */
     function city(){
-      kind=matchMedia('(max-width:900px)').matches?'p':'d';at=camera(kind,W,H);nodes=[];edges=[];var n=CZ.length;
+      kind=matchMedia('(max-width:900px)').matches?'p':'d';at=camera(kind,W,H);nodes=[];var n=CZ.length;
       CX.forEach(function(X,i){CZ.forEach(function(Z,j){var q=at(X,Z);nodes.push({x:q.x,y:q.y,s:q.s,i:i,j:j});});});adj=nodes.map(function(){return [];});
       var add=function(p,q,d){adj[p].push([q,d]);adj[q].push([p,d]);};
       CX.forEach(function(X,i){CZ.forEach(function(Z,j){var p=i*n+j;if(i<CX.length-1)add(p,p+n,CX[i+1]-X);if(j<n-1)add(p,p+1,CZ[j+1]-Z);});});
-      unit=at(0,0).s;cell=kind==='p'?W*.066:W*.034;safe=kind==='p'?{x0:W*.06,x1:W*.94,y0:H*.17,y1:H*.86}:{x0:W*.5,x1:W*.965,y0:H*.1,y1:Math.min(H*.84,H-95)};
+      unit=at(0,0).s;cell=kind==='p'?W*.066:W*.034;safe=kind==='p'?{x0:W*.06,x1:W*.94,y0:H*.2,y1:H*.68}:{x0:W*.57,x1:W*.965,y0:H*.1,y1:Math.min(H*.84,H-95)};
     }
     function ok(n){return n.x>safe.x0&&n.x<safe.x1&&n.y>safe.y0&&n.y<safe.y1&&adj[nodes.indexOf(n)].length>1;}
 
@@ -65,28 +52,27 @@
       while(sel.length<n&&tries++<900){var q=cand[Math.floor(r()*cand.length)];if(!q)break;var p=nodes.indexOf(q);if(sel.indexOf(p)<0&&sel.every(function(s){return Math.hypot(nodes[s].x-q.x,nodes[s].y-q.y)>gap*(tries>400?.55:1);})&&(!sel.length||dist(sel[0],p)<1e8))sel.push(p);}
       return sel;}
 
-    /* stops on the home page: first the left end, then the right end, then the rest */
-    function deal(n){var s=pick(n);if(!live)return s;var by=s.slice().sort(function(a,b){return nodes[a].x-nodes[b].x;}),a=by[0],b=by[by.length-1];return [a,b].concat(s.filter(function(q){return q!==a&&q!==b;}));}
-    function lineup(){return live?[stops[0]].concat(stops.slice(2),[stops[1]]):stops.slice();}
-    /* exact shortest route that starts at the first stop and, on the home page, ends at the last one */
+    /* stops: first the left end, then the right end, then the rest */
+    function deal(n){var s=pick(n),by=s.slice().sort(function(a,b){return nodes[a].x-nodes[b].x;}),a=by[0],b=by[by.length-1];return [a,b].concat(s.filter(function(q){return q!==a&&q!==b;}));}
+    function lineup(){return [stops[0]].concat(stops.slice(2),[stops[1]]);}
+    /* exact shortest route that starts at the first stop and ends at the last one */
     function best(s){var n=s.length-1,full=1<<n,D=[],P=[],m,i,j;if(n<2)return s.slice();
       for(m=0;m<full;m++){D.push(new Float64Array(n).fill(1e9));P.push(new Int8Array(n).fill(-1));}
       for(i=0;i<n;i++)D[1<<i][i]=dist(s[0],s[i+1]);
       for(m=1;m<full;m++)for(i=0;i<n;i++){if(!(m>>i&1)||D[m][i]>1e8)continue;for(j=0;j<n;j++){if(m>>j&1)continue;var q=m|1<<j,v=D[m][i]+dist(s[i+1],s[j+1]);if(v<D[q][j]){D[q][j]=v;P[q][j]=i;}}}
-      var e=live?n-1:0;if(!live)for(i=1;i<n;i++)if(D[full-1][i]<D[full-1][e])e=i;var o=[],mm=full-1;while(e>=0){o.unshift(s[e+1]);var pe=P[mm][e];mm^=1<<e;e=pe;}
+      var e=n-1,o=[],mm=full-1;while(e>=0){o.unshift(s[e+1]);var pe=P[mm][e];mm^=1<<e;e=pe;}
       return [s[0]].concat(o);}
     function corners(o){var pts=[nodes[o[0]]];for(var i=1;i<o.length;i++){var pr=paths(o[i-1]).prev,leg=[],k=o[i];while(k!==o[i-1]&&k>=0){leg.unshift(nodes[k]);k=pr[k];}pts=pts.concat(leg);}return pts;}
     function sample(pts){var L=0,cum=[0],i;for(i=1;i<pts.length;i++){L+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);cum.push(L);}
       var o=new Float32Array(N*4),k=1;for(i=0;i<N;i++){var d=L*i/(N-1);while(k<pts.length-1&&cum[k]<d)k++;var f=(d-cum[k-1])/((cum[k]-cum[k-1])||1);o[i*4]=pts[k-1].x+(pts[k].x-pts[k-1].x)*f;o[i*4+1]=pts[k-1].y+(pts[k].y-pts[k-1].y)*f;o[i*4+2]=1;o[i*4+3]=wide(pts[k-1])+(wide(pts[k])-wide(pts[k-1]))*f;}
       /* where along the line each stop is, so that it answers when the dot passes */
       passed=stops.map(function(s){var m=1e9,b=0,q=nodes[s];for(var i=0;i<N;i++){var e=Math.hypot(o[i*4]-q.x,o[i*4+1]-q.y);if(e<m-.5){m=e;b=i;}}return b;});return o;}
-    function wide(p){return live?Math.max(p.s*1.05,kind==='p'?3.4:4):4*(W<560?.8:1);}
+    function wide(p){return Math.max(p.s*1.05,kind==='p'?3.4:4);}
     function mark(){var ns='http://www.w3.org/2000/svg',P=MARK.map(function(d){var p=document.createElementNS(ns,'path');p.setAttribute('d',d);return p;}),L=P.map(function(p){return p.getTotalLength();}),n0=Math.round(N*L[0]/(L[0]+L[1])),o=new Float32Array(N*4);
       for(var i=0;i<N;i++){var a=i<n0,p=P[a?0:1],q=p.getPointAtLength(a?L[0]*i/(n0-1):L[1]*(i-n0)/(N-n0-1)),g=at((q.x-48)*ZOOM,(q.y-32)*ZOOM,1.2);o[i*4]=g.x;o[i*4+1]=g.y;o[i*4+2]=i===n0?0:1;o[i*4+3]=g.s*ROAD;}return o;}
 
     /* ---- drawing ---- */
     function line(g,P,k,al,upto,since){var i,n=upto||N;g.globalAlpha=al;
-      if(!live){g.lineWidth=P[3]*k;g.beginPath();g.moveTo(P[0],P[1]);for(i=1;i<n;i++)g.lineTo(P[i*4],P[i*4+1]);g.stroke();g.globalAlpha=1;return;}
       for(i=(since||0)+1;i<n;i++){var pen=P[i*4+2];if(pen<=.02)continue;g.globalAlpha=al*(pen>.98?1:pen);g.lineWidth=P[i*4+3]*k;g.beginPath();g.moveTo(P[i*4-4],P[i*4-3]);g.lineTo(P[i*4],P[i*4+1]);g.stroke();}
       g.globalAlpha=1;}
     function legs(g){g.globalAlpha=1;exact.forEach(function(p,i){if(!i)return;var o=exact[i-1];g.lineWidth=(wide(o)+wide(p))/2;g.beginPath();g.moveTo(o.x,o.y);g.lineTo(p.x,p.y);g.stroke();});}
@@ -105,14 +91,12 @@
     function draw(now){
       var rest=phase==='rest',n=markIn<1?Math.max(2,Math.round(N*markIn)):N,join=phase==='join'?io3(clamp((now-t0)/dur)):1,left=phase==='flood'?1-clamp((now-t0)/380):1;
       if(dirty||!rest){x.clearRect(0,0,W,H);x.lineCap=x.lineJoin='round';gx=[safe.x0,safe.x1];
-        if(!live&&street>0){[0,1].forEach(function(w){x.strokeStyle=w?col.avenue:col.street;x.lineWidth=w?(W<560?4:6):(W<560?1.2:1.6);x.globalAlpha=street;x.beginPath();edges.forEach(function(e){if(e[2]===w){x.moveTo(nodes[e[0]].x,nodes[e[0]].y);x.lineTo(nodes[e[1]].x,nodes[e[1]].y);}});x.stroke();});x.globalAlpha=1;}
         if(sea&&phase==='join')tide(x);
         if(cur&&left>0){paint(x);
-          if(!live){line(x,cur,4,.07);line(x,cur,2.25,.12);}
           if(rest&&exact)legs(x);
           else if(join<1){var half=Math.max(1,Math.ceil(N*join/2));line(x,cur,1,1,half);line(x,cur,1,1,N,N-half);}   /* the route is drawn from both ends */
           else line(x,cur,1,1,n);
-          if(live)ends(x,1-flat,n);
+          ends(x,1-flat,n);
           if(left<1){x.globalCompositeOperation='destination-in';x.globalAlpha=left;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1;}}
         if(sea&&phase==='flood')tide(x);
         dirty=!rest;}
@@ -120,14 +104,14 @@
         /* in the air while the mark changes; on the ground a faint trace shows what runs behind a building */
         var trace=Math.max(lift,(sea?.3:.42)*flat);if(trace>0){x2.globalAlpha=trace;x2.drawImage(c,0,0,W,H);x2.globalAlpha=1;}}
       var f=trav%N;
-      stops.forEach(function(s,i){var p=nodes[s],a=clamp((now-(pop[s]||0))/420);if(a<=0||street<=0)return;var q=out4(a),R=(W<560?6:live?8:6.5)*(.6+.4*q),hit=rest&&live&&!reduce?f-(passed[i]||0):-1,go=hit>=0&&hit<34?1-hit/34:0,g=x2,end=!i?col.sky:live&&i===1?col.pink:'',got=sea&&sea.got[s];g.globalAlpha=q;
+      stops.forEach(function(s,i){var p=nodes[s],a=clamp((now-(pop[s]||0))/420);if(a<=0||street<=0)return;var q=out4(a),R=(W<560?6:8)*(.6+.4*q),hit=rest&&!reduce?f-(passed[i]||0):-1,go=hit>=0&&hit<34?1-hit/34:0,g=x2,end=!i?col.sky:i===1?col.pink:'',got=sea&&sea.got[s];g.globalAlpha=q;
         if(a<1){g.strokeStyle=col.sky;g.lineWidth=2;g.globalAlpha=1-a;g.beginPath();g.arc(p.x,p.y,R+16*q,0,7);g.stroke();g.globalAlpha=q;}
         if(go){g.strokeStyle=col.ink;g.lineWidth=2;g.globalAlpha=go*.7;g.beginPath();g.arc(p.x,p.y,R+18*out4(1-go),0,7);g.stroke();g.globalAlpha=1;R+=3*go;}
-        g.fillStyle=end||col.bg;g.strokeStyle=end||col.ink;g.lineWidth=live?3:2.5;g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill();g.stroke();
+        g.fillStyle=end||col.bg;g.strokeStyle=end||col.ink;g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,R,0,7);g.fill();g.stroke();
         /* a stop takes the colour that reached it, until the route is found */
         if(got){var k=clamp((now-got)/600),tint=sea.own[s]?col.pink:col.sky;g.fillStyle=g.strokeStyle=tint;g.globalAlpha=sea.al*clamp(k*6);g.beginPath();g.arc(p.x,p.y,R+3*(1-out4(k)),0,7);g.fill();g.stroke();if(k<1){g.globalAlpha=(1-k)*.8;g.lineWidth=2.5;g.beginPath();g.arc(p.x,p.y,R+24*out4(k),0,7);g.stroke();}}
         g.globalAlpha=1;});
-      if(rest&&!reduce&&live&&cur){var i0=Math.floor(f),i1=Math.min(N-1,i0+1),u=f-i0,fx=cur[i0*4]+(cur[i1*4]-cur[i0*4])*u,fy=cur[i0*4+1]+(cur[i1*4+1]-cur[i0*4+1])*u,ed=clamp(Math.min(f,N-1-f)/16);
+      if(rest&&!reduce&&cur){var i0=Math.floor(f),i1=Math.min(N-1,i0+1),u=f-i0,fx=cur[i0*4]+(cur[i1*4]-cur[i0*4])*u,fy=cur[i0*4+1]+(cur[i1*4+1]-cur[i0*4+1])*u,ed=clamp(Math.min(f,N-1-f)/16);
         x2.globalAlpha=.25*ed;x2.fillStyle=col.ink;x2.beginPath();x2.arc(fx,fy,12,0,7);x2.fill();x2.globalAlpha=ed;x2.beginPath();x2.arc(fx,fy,5,0,7);x2.fill();x2.globalAlpha=1;}
     }
     function mix(a,b,t){var o=new Float32Array(N*4);for(var i=0;i<N*4;i++)o[i]=a[i]+(b[i]-a[i])*t;return o;}
@@ -138,13 +122,13 @@
       else if(phase==='flood'){var a=clamp((now-t0)/dur);sea.t=sea.far*(.45*a+.55*io2(a));stops.forEach(function(s){if(!sea.got[s]&&sea.t>0&&sea.t>=sea.d[s])sea.got[s]=now;});if(a>=1){order=best(lineup());cur=sample(corners(order));phase='join';t0=now+150;dur=850;}}
       else if(phase==='join'){var z=clamp((now-t0)/dur);sea.al=1-io2(z);if(z>=1){sea=null;exact=corners(order);trav=0;dirty=true;phase='rest';}}
       else if(phase==='rest'){street=Math.min(1,street+dt/700);trav+=dt*N/9000;}
-      draw(now);if(vis&&!(phase==='rest'&&(reduce||!live)&&street>=1&&settled(now)))raf=requestAnimationFrame(tick);else raf=0;}
+      draw(now);if(vis&&!(phase==='rest'&&reduce&&street>=1&&settled(now)))raf=requestAnimationFrame(tick);else raf=0;}
     function settled(now){return stops.every(function(s){return now-(pop[s]||0)>450;});}
     function wake(){if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(tick);}}
 
     function settle(){sea=null;order=best(lineup());cur=sample(corners(order));exact=corners(order);phase='rest';street=1;lift=0;flat=1;markIn=1;dirty=true;stops.forEach(function(s){pop[s]=-1e4;});}
-    function begin(){build();colors();stops=deal(live?(W<560?8:10):7);order=lineup();
-      if(reduce||!live||started){settle();if(live)show();}
+    function begin(){build();colors();stops=deal(W<560?8:10);order=lineup();
+      if(reduce||started){settle();show();}
       else{cur=mark();markIn=0;open();}
       started=true;draw(performance.now());}
     function show(){el.classList.add('on');}
@@ -164,21 +148,18 @@
       box.appendChild(film);var p=film.play();if(p)p.catch(function(){write();});}
 
     function change(now){exact=null;if(reduce){settle();draw(now);return;}if(phase==='mark'||phase==='film')return;flood(now,1500);wake();}
-    if(live){
-      box.addEventListener('click',function(e){if(phase==='mark'||phase==='film')return;var b=c.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,now=performance.now(),hit=-1;
-        stops.forEach(function(s,i){if(i>1&&Math.hypot(nodes[s].x-px,nodes[s].y-py)<20)hit=s;});
-        if(hit>=0){if(stops.length<4)return;stops=stops.filter(function(s){return s!==hit;});}
-        else{var bd=1e9,bn=-1;nodes.forEach(function(n,i){var d=Math.hypot(n.x-px,n.y-py);if(d<bd&&(kind!=='p'||n.y>H*.12&&n.y<H*.88)&&n.x>(kind==='d'?W*.44:8)&&n.x<W-8&&n.y>8&&n.y<H-8&&stops.indexOf(i)<0&&adj[i].length&&dist(stops[0],i)<1e8){bd=d;bn=i;}});if(bn<0)return;
-          if(stops.length>=13)stops.splice(2,1);
-          stops.push(bn);pop[bn]=now;}
-        change(now);});
-      el.querySelector('[data-again]').addEventListener('click',function(){if(phase==='mark'||phase==='film')return;var now=performance.now();stops=deal(W<560?8:10);cur=null;stops.forEach(function(s,i){pop[s]=now+i*35;});change(now);});
-    }
+    box.addEventListener('click',function(e){if(phase==='mark'||phase==='film')return;var b=c.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,now=performance.now(),hit=-1;
+      stops.forEach(function(s,i){if(i>1&&Math.hypot(nodes[s].x-px,nodes[s].y-py)<20)hit=s;});
+      if(hit>=0){if(stops.length<4)return;stops=stops.filter(function(s){return s!==hit;});}
+      else{var bd=1e9,bn=-1;nodes.forEach(function(n,i){var d=Math.hypot(n.x-px,n.y-py);if(d<bd&&(kind!=='p'||n.y>H*.12&&n.y<H*.88)&&n.x>(kind==='d'?W*.5:8)&&n.x<W-8&&n.y>8&&n.y<H-8&&stops.indexOf(i)<0&&adj[i].length&&dist(stops[0],i)<1e8){bd=d;bn=i;}});if(bn<0)return;
+        if(stops.length>=13)stops.splice(2,1);
+        stops.push(bn);pop[bn]=now;}
+      change(now);});
+    el.querySelector('[data-again]').addEventListener('click',function(){if(phase==='mark'||phase==='film')return;var now=performance.now();stops=deal(W<560?8:10);cur=null;stops.forEach(function(s,i){pop[s]=now+i*35;});change(now);});
     begin();
     var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var b=box.getBoundingClientRect();if(b.width&&(Math.abs(b.width-W)>2||Math.abs(b.height-H)>2)){takes++;clearTimeout(wait);if(film){film.remove();film=null;}begin();wake();}},180);});
-    if(document.fonts&&live)document.fonts.ready.then(function(){var b=box.getBoundingClientRect();if(Math.abs(b.height-H)>2||Math.abs(b.width-W)>2){if(phase==='film'||phase==='mark'){build();cur=mark();return;}started=false;begin();wake();}});
+    if(document.fonts)document.fonts.ready.then(function(){var b=box.getBoundingClientRect();if(Math.abs(b.height-H)>2||Math.abs(b.width-W)>2){if(phase==='film'||phase==='mark'){build();cur=mark();return;}started=false;begin();wake();}});
     new MutationObserver(function(){colors();dirty=true;draw(performance.now());}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-    matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(){colors();dirty=true;draw(performance.now());});
     new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)wake();else{cancelAnimationFrame(raf);raf=0;}}).observe(el);
   }
   document.querySelectorAll('.map').forEach(function(el){if(el.offsetWidth)StreetMap(el);else{var w=function(){if(el.offsetWidth){removeEventListener('resize',w);StreetMap(el);}};addEventListener('resize',w);}});

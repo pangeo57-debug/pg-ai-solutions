@@ -46,17 +46,26 @@
     });
   });
 
-  /* ---- theme toggle: light / dark, remembered per visitor ---- */
+  /* ---- night is the default, the switch remembers day ---- */
   var tb=document.querySelector('.theme');
-  if(tb){var root=document.documentElement,cur=function(){return root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');};
-    var sync=function(){tb.setAttribute('aria-pressed',cur()==='light'?'true':'false');};sync();
-    tb.addEventListener('click',function(){var n=cur()==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('pg-theme',n)}catch(e){}sync();});}
+  if(tb){var root=document.documentElement,meta=document.querySelector('meta[name=theme-color]'),day=function(){return root.getAttribute('data-theme')==='light';};
+    var sync=function(){tb.setAttribute('aria-pressed',day()?'true':'false');if(meta)meta.content=day()?'#D5E3EF':'#06080F';};sync();
+    tb.addEventListener('click',function(){var n=day()?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('pg-theme',n)}catch(e){}sync();});}
 
-  /* ---- headline: one gradient across the accent phrase, sliced per word ---- */
-  var paint=function(){document.querySelectorAll('.h1').forEach(function(h){var g=h.querySelectorAll('.g');if(!g.length)return;
-    var L=Infinity,R=-Infinity;g.forEach(function(w){var b=w.getBoundingClientRect();L=Math.min(L,b.left);R=Math.max(R,b.right);});
-    g.forEach(function(w){w.style.backgroundSize=(R-L)+'px 100%';w.style.backgroundPosition=(L-w.getBoundingClientRect().left)+'px 0';});});};
-  paint();addEventListener('resize',paint);if(document.fonts)document.fonts.ready.then(paint);
+  /* ---- the phone menu closes when a link on the same page is tapped ---- */
+  var menu=document.getElementById('menu');
+  if(menu&&menu.hidePopover)menu.addEventListener('click',function(e){if(e.target.closest('a')&&menu.matches(':popover-open'))menu.hidePopover();});
+  /* browsers from before 2023: the button goes to the same links in the footer */
+  else if(menu){var mb=document.querySelector('.mbtn');if(mb)mb.addEventListener('click',function(){document.querySelector('.ft').scrollIntoView();});}
+
+  /* ---- services: one is always open, and a link to #s3 opens the third ---- */
+  var svcs=[].slice.call(document.querySelectorAll('.svc'));
+  if(svcs.length){
+    var show=function(d){svcs.forEach(function(o){o.open=o===d;});};
+    svcs.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();show(d);});});
+    var jump=function(){var d=svcs.filter(function(o){return '#'+o.id===location.hash;})[0];if(d){show(d);d.scrollIntoView({block:matchMedia('(max-width:900px)').matches?'start':'center'});}};
+    jump();addEventListener('hashchange',jump);
+  }
 
   /* ---- AI agent example: pick a message, see the steps (fixed examples, no live model) ---- */
   document.querySelectorAll('.d-agent').forEach(function(d){var ex=JSON.parse(d.getAttribute('data-ex')),bs=d.querySelectorAll('.msgs button'),ol=d.querySelector('ol'),fl=d.querySelector('.flag');
@@ -69,10 +78,14 @@
     var up=function(){var t=fill(d.getAttribute('data-title')),big=t.length>60;st.textContent=t;sd.textContent=fill(d.getAttribute('data-desc'));fl.textContent=d.getAttribute(big?'data-long':'data-ok');d.classList.toggle('long',big);};
     inp.forEach(function(i){i.addEventListener('input',up);});});
 
-  /* ---- buttons that start the message for the visitor ---- */
-  document.querySelectorAll('[data-msg]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('f-msg');if(!m)return;
-    if(!m.value||m.value===m._start){m.value=m._start=b.getAttribute('data-msg');}
-    if(b.tagName==='BUTTON'){m.focus();m.setSelectionRange(m.value.length,m.value.length);}});});
+  /* ---- contact sentence: a service button fills in the first gap, gaps grow with their text ---- */
+  var say=document.querySelector('.say-it');
+  if(say){
+    var pick=say.querySelector('select'),gaps=say.querySelectorAll('input'),grows=window.CSS&&CSS.supports('field-sizing','content');
+    var fit=function(){if(grows)return;gaps.forEach(function(i){i.size=Math.max(3,(i.value||i.placeholder).length);});pick.style.width=(pick.options[pick.selectedIndex].text.length*.56+1.1)+'em';};
+    fit();say.addEventListener('input',fit);pick.addEventListener('change',fit);
+    document.querySelectorAll('[data-want]').forEach(function(b){b.addEventListener('click',function(){pick.selectedIndex=+b.getAttribute('data-want');pick.dispatchEvent(new Event('change'));});});
+  }
 
   /* ---- contact form: AJAX with plain-POST fallback ---- */
   var f=document.querySelector('form.cf');
@@ -104,7 +117,8 @@
       document.head.appendChild(ts);
     }
 
-    f.querySelectorAll('.who input').forEach(function(r){r.addEventListener('change',function(){f.querySelector('[name=_subject]').value=r.getAttribute('data-subj');});});
+    var want=f.querySelector('[name=Interest]'),subject=function(){f.querySelector('[name=_subject]').value=f.getAttribute(want.options[want.selectedIndex].hasAttribute('data-subj')?'data-subj2':'data-subj');};
+    want.addEventListener('change',subject);
     f.addEventListener('submit',function(e){
       e.preventDefault();if(btn.disabled)return;
       var fd=new FormData(f);if(fd.get('_gotcha'))return;

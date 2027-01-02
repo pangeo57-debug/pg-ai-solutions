@@ -38,3 +38,19 @@ python3 scripts/package_handover.py
 ```
 
 The resulting file is `dist/pg-ai-solutions-client-handover.zip`.
+
+## Product pictures
+
+The laptop, the phones and the city tiles are rendered in Blender from real screenshots (`scripts/render/screens`). They need `pip install bpy pillow numpy` in a virtual environment, and a minute or two each:
+
+```sh
+cd scripts/render
+python sites.py .9 64            # MathDecoded
+python cash.py .9 64             # Cash Flow
+python apps.py .9 64 el          # the two apps, then the same with en
+python ora.py el d 1 48          # Oraroute in the city: el or en, d (wide) or p (phones)
+python studio.py 1 48            # the route over the four steps
+python web.py                    # turns out/*.png into assets/work/*.webp
+```
+
+`node scripts/render/og.cjs http://localhost:8000/` takes the picture that is shown when somebody shares a link.

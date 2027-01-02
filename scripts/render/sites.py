@@ -1,0 +1,10 @@
+import sys;import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from lib import *
+q=float(sys.argv[1]);spp=int(sys.argv[2])
+reset(int(2000*q),int(1400*q),spp,True);world('#9fc6e6',.55)
+L=laptop(S+'screens/math-d.jpg');L.rotation_euler=(0,0,math.radians(-9))
+P=phone(S+'screens/math-m.jpg');P.rotation_euler=(math.radians(82),0,math.radians(14));P.location=(17.2,-8.2,7.62)
+catcher()
+area((-30,-20,46),(0,0,6),34,26000,'#ffffff');area((44,10,30),(6,0,8),16,15000,'#9fe0ff',40);area((-46,26,22),(0,4,8),10,12000,'#ffffff',40)
+camera((-6,-92,27),(1.8,0,9.2),78)
+render('sites.png')
