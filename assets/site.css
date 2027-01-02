@@ -296,7 +296,8 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
   .say-it{line-height:1.55}
 }
 @media (min-width:700px) and (max-width:900px){.t2,.t3{grid-column:span 6}}
-@media (max-width:420px){.logo span{display:none}.btn.big{width:100%}.hero .btn{padding-inline:20px;font-size:16px}}
+@media (max-width:420px){.logo span{display:none}.btn.big{width:100%}}
+@media (max-width:480px){.hero .acts{gap:8px}.hero .btn{padding-inline:clamp(12px,calc(8.6vw - 18px),17px);font-size:15px}}
 
 /* scroll: the hero tucks in like a tile, products settle into place. Browsers without this show the end state */
 @media (prefers-reduced-motion:no-preference){
